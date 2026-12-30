@@ -1,0 +1,88 @@
+# Folio · správa postav
+
+V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Všechny postavy se ukládají do zařízení.
+
+## Folio 1.6.5
+
+Po potvrzení **Use Inspiration – Reroll** je nová hodnota vybrané kostky závazná, i když je nižší. Při výhodě nebo nevýhodě se druhá kostka nemění. **Skip reroll · keep Inspiration** před přehozením zachová původní hod i inspiraci. Jakmile inspiraci utratíš, nejde tento krok vrátit přes **Undo** ani návratem kola. Další běžné změny můžeš vracet jako dřív.
+
+## Folio 1.6.4
+
+**Heroic Inspiration**
+
+- Po udělení inspirace klikni na **◇ Inspiration**. Symbol ✦ znamená, že máš jednu inspiraci. Dalším kliknutím otevřeš nabídku.
+- Po hodu vyber jednu kostku a potvrď **Use Inspiration – Reroll**. Platí nová hodnota, i když je nižší. Při výhodě či nevýhodě se znovu vybere vyšší či nižší výsledek z dvojice. Tlačítko **Skip reroll · keep Inspiration** i klávesa Escape zachovají původní hod a inspiraci.
+- U navazujících hodů, kde aplikace potřebuje výsledek ihned, se zobrazí potvrzení prohlížeče. U více kostek zadej pořadové číslo jedné z nich. Zrušením ponecháš původní hod.
+- Pro fyzické kostky použij **Spent at table**. Omylem udělenou inspiraci oprav přes **Remove without spending**. Oprava neaktivuje schopnosti vázané na spotřebu.
+- Další udělenou inspiraci můžeš přes **I gained another** předat hráči bez inspirace. V nabídce jsou ostatní uložené postavy ve stejném systému. **Give at the table** zapíše předání pouze do deníku dárce. Příjemce si ji zapíše u sebe.
+- Champion od 10. úrovně doplní chybějící inspiraci na začátku vlastního tahu v boji, včetně prvního. Warcraft zachovává vlastní schopnosti. Amani si při použití obnoví jednu utracenou životní kostku. Bardic Inspiration má samostatné počítadlo.
+
+Před aktualizací exportuj postavy. Pro zachování dat používej stejný prohlížeč a stejnou adresu webu. Soukromá pravidla 1.6.2-WoW jsou nadále kompatibilní. Testy spustíš příkazem `node tests/inspiration-164.cjs`.
+
+## Folio 1.6.3-DMG
+
+Opravy pravidel a volitelné funkce podle DMG 2024. Před aktualizací exportuj postavy. Pro pokračování na stejném zařízení a ve stejném prohlížeči zachovej adresu webu. Nadále funguje soukromý soubor pravidel 1.6.2-WoW.
+
+- **Special → Magic items** obsahuje sladění, svitky a účinky předmětů. Skutečná smrt ukončí sladění. Vyčerpání 6, smrt přebytkem zranění i třetí neúspěšný hod ukončí vazby. Samotný pokles na 0 HP je zachová.
+- **Found spell scroll** přidá nalezený svitek. U vyrobeného svitku se ukládají údaje sesilatele. Starší svitek bez uloženého autora používá do potvrzení původu tabulku DMG. V **Read scroll** lze příslušné kouzlo také opsat do knihy. Ověření čtenáře a záchrana cíle mají odlišné DC.
+- **Special → Prices** mění zdroj cen nových předmětů pro danou postavu. D&D používá DMG, Warcraft Shard. U neověřených položek zůstane katalogová hodnota. Nabídka Custom umožňuje uložit vlastní cenu. Staré výchozí hodnoty Bag of Holding, Bomb a Smoke Grenade se opraví při načtení. Odchylky od původních hodnot se zachovají. Warcraft používá vlastní obchodní pravidla, profese, materiály a frakce.
+- **Bag of Holding** sleduje obsah, hmotnost a zadaný objem. U složených kusů eviduj každou naplněnou brašnu jako samostatnou položku. Chybějící údaje, přetížení a neobvyklé kombinace posoudí PJ.
+- **Initiative** rozlišuje hod vyhlášený PJ a cvičný hod bez obnovy schopností. **Special → Travel & environment** sleduje délku cestování, vyčerpání, vystavení horku, chladu, hluboké vodě a silnému větru.
+- **Workshop** nabízí nové recepty pro D&D. Platí požadavky na Arcana, nářadí a připravená kouzla. U spotřebovaných materiálních složek odečti skutečné položky při dokončení svitku. **Administer** umožní podat léčivý lektvar další postavě. Výsledek kombinování lektvarů rozhodne PJ podle hodu v **Mixing**.
+- **Special → Campaign** nastavuje výcvik, vyžadování XP, porážku místo smrti a požehnání. Obecná pověst a správa Bastionu mají samostatnou evidenci. Řešení událostí, odměn, kouzelných darů a neautomatizovaných účinků zůstává na PJ.
+- U 96 předmětů se ověřilo povinné sladění. U položek označených jako ruční aplikace sleduje sladění a umožňuje zadat dodatečné vlastnosti. Záznam v katalogu nezaručuje automatické provedení všech účinků.
+
+Testy spustíš příkazem `node tests/dmg-163.cjs`. Pro kontrolu se soukromými pravidly přidej cestu k souboru JSON mimo kořen webu. Další testy jsou ve složce `tests`. Soukromé příručky a postavy do balíčku nepatří.
+
+## Folio 1.6.2-WoW
+
+Opravy Warcraftu pokrývají 12 nálezů A, 13 nálezů B a 4 nálezy C. Před aktualizací si exportuj postavy. Pro zachování místních dat používej stejnou adresu webu a stejný profil prohlížeče.
+
+- Soukromá pravidla se importují v nabídce **App**. Ponech je mimo web. U pravidel 1.6.1-ABC opraví čtečka při načtení strany 13, 18, 29, 33 a 73. Původní soubor zůstane beze změny.
+- **Vampiric Blood** zvýší maximum HP o 10. Aktuální HP se při seslání nezmění. Po skončení účinku se omezí běžným maximem.
+- V **Companions** vyber rodinu zvířete. Pokud si zvíře vedeš jinde, potvrď přes **Track separately**, že je v dosahu, a vyber jeho specializaci. Při vzdálení tuto volbu vypni.
+- **Charge** dovoluje zadat jména cílů, které neuspěly v záchranném hodu. Odděl je čárkami a používej v témže tahu stejné názvy. Bez jmen hlídá opakování zásahu hráč.
+- U staršího neutrálního Dracthyra můžeš v panelu původu doplnit Ebon Scales nebo Healing Wings. Dosavadní Renown zůstane zachované.
+
+Kontrolu Warcraftu spusť příkazem `node tests/warcraft-162.cjs`. Pro kontrolu čtečky přidej jako argument cestu k soukromému souboru JSON mimo adresář webu.
+
+## Instalace
+
+Otevři **odkaz na běžící aplikaci přes HTTPS**. Pokud vidíš seznam souborů na GitHubu, jsi na stránce repozitáře. Adresu aplikace najde správce v Settings → Pages po nasazení. Odkaz ze zprávy otevři přímo v Safari nebo v Chromu, mimo vestavěný náhled chatu.
+
+### iPhone
+
+1. V Safari otevři adresu aplikace.
+2. Klepni na **Sdílet** a potom na **Přidat na plochu**. Pokud položku nevidíš, uprav seznam akcí ve sdílení.
+3. Pokud se nabízí **Otevřít jako webovou aplikaci**, zapni tuto volbu. Klepni na **Přidat**.
+4. Klepni na ikonu Folio na ploše. První spuštění dokonči s připojením k internetu.
+
+### Android
+
+1. V Chromu otevři adresu aplikace.
+2. V menu **⋮** zvol **Přidat na plochu → Instalovat** nebo **Instalovat aplikaci**. Podle verze Chromu se název liší. Pokud je přímo ve Foliu v nabídce App tlačítko Install Folio, můžeš použít i to.
+3. Potvrď instalaci a spusť Folio z nové ikony. Zůstaň připojený k internetu.
+
+### Zkouška před hrou
+
+Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni režim Letadlo, vypni případnou Wi-Fi a znovu ji spusť z ikony. Zkus otevřít **Rules → Classes** a hodit kostkou. Pokud se aplikace nenačte, připoj se, znovu ji otevři, ověř stav v App a test zopakuj. Externí odkazy potřebují internet.
+
+## Postavy, zálohy a soukromí
+
+- Otevři postavu v původní aplikaci. Přes **My characters → Export JSON** ji ulož do souboru. Postup opakuj pro každou postavu.
+- V nainstalované aplikaci klepni na **My characters → Import JSON** a vyber zálohu. Import přidává postavu. Před opakováním zkontroluj seznam, ať nevzniknou kopie.
+- Různá zařízení, adresy a některá okna prohlížeče mají oddělené úložiště. Přenos probíhá ručně. Postavy se neposílají do repozitáře ani ostatním hráčům.
+- Pravidelně exportuj postavy. Vymazání dat webu, odinstalace, anonymní režim či uvolnění místa systémem mohou záznamy odstranit.
+- Plné stránky příruček nejsou součástí tohoto repozitáře. Pokud máš vlastní kompatibilní soubor s pravidly, v aplikaci spuštěné z ikony vyber **App → Import private rules**. Ověř v Rules, že jsou nápovědy dostupné. Importuj jen důvěryhodné soubory. Soukromé soubory s pravidly ani zálohy postav nenahrávej na GitHub.
+
+## Aktualizace
+
+Nejdřív dokonči rozpracované úpravy postavy a vytvoř zálohu. Online otevři **App → Check for updates**. Když se objeví **Update and reopen**, zvol jej. Případně zavři všechna okna Folia a aplikaci znovu spusť. Zkontroluj **Offline ready**.
+
+## Pro správce
+
+Aplikace je statická. V kořeni webu ponech index.html, manifest.webmanifest, sw.js a čtyři ikony PNG. Všechny cesty jsou relativní. Při ruční změně souborů uprav i identifikátor verze v sw.js. Instalace vyžaduje HTTPS nebo vývojový localhost.
+
+Pro GitHub Pages vyber po schválení zveřejnění **Settings → Pages → Deploy from a branch → main → / (root) → Save**. Ověř, že tarif podporuje zvolenou viditelnost. I web ze soukromého repozitáře může být veřejný. Pokud musí být přístup omezený, vyber hosting s řízením přístupu. Sdílej až adresu nasazeného webu.
+
+[Safari na iPhonu](https://support.apple.com/guide/iphone/iphea86e5236/ios) · [Chrome na Androidu](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=cs) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
