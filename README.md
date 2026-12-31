@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 1.7.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 1.8.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -31,7 +31,7 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 - V nainstalované aplikaci klepni na **My characters → Import JSON** a vyber zálohu. Import přidává postavu. Před opakováním zkontroluj seznam, ať nevzniknou kopie.
 - Různá zařízení, adresy a některá okna prohlížeče mají oddělené úložiště. Přenos probíhá ručně. Postavy se neposílají do repozitáře ani ostatním hráčům.
 - Pravidelně exportuj postavy. Vymazání dat webu, odinstalace, anonymní režim či uvolnění místa systémem mohou záznamy odstranit.
-- Plné stránky příruček nejsou součástí tohoto repozitáře. Pokud máš vlastní kompatibilní soubor s pravidly, v aplikaci spuštěné z ikony vyber **App → Optional private references → Import private rules**. Quick Help a Rules fungují i bez importu. Importuj jen důvěryhodné soubory. Soukromé soubory s pravidly ani zálohy postav nenahrávej na GitHub.
+- Pravidla jsou součástí aplikace. Vlastní obsah přeneseš přes **App → Rules → Homebrew Editor → Export JSON**. Soubor balíčku neobsahuje postavy. Záloha postavy obsahuje kopie jejích používaných položek.
 - **Finish later** uloží v prohlížeči jeden rozpracovaný návrh. Otevřeš ho přes **My characters → New character → Resume draft**. Export dokončené postavy tento návrh neobsahuje.
 
 ## Aktualizace
@@ -39,11 +39,36 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **1.7.0** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **1.8.0** a stav **Offline ready**.
 
-Používej stejnou adresu a stejný profil prohlížeče. Soukromá pravidla z verze 1.6.5 zůstávají kompatibilní.
+Používej stejnou adresu a stejný profil prohlížeče.
+
+## Folio 1.8.0
+
+### Homebrew Editor
+
+1. V **App → Rules → Homebrew Editor** zvol **New pack**. Vyplň název, zvol D&D 2024, Warcraft nebo oba systémy a potvrď **Create pack**.
+2. Přes **New entry** přidej předmět, zbraň, kouzlo nebo schopnost. Vyplň popis a parametry. Použij **Preview** a poté **Save entry**.
+3. Otevři uloženou položku a klepni na **Add to** se jménem aktivní postavy. Postava dostane vlastní kopii. Při změně balíčku ji můžeš aktualizovat ručně. Vypnutí nebo smazání balíčku ponechá kopie postavám.
+
+| Typ | Co Folio zpracuje |
+| --- | --- |
+| Item | Inventář, cena a hmotnost |
+| Weapon | Základní zbraň, její vlastnosti a samostatné bonusy k útoku a poškození |
+| Spell | Sloty, posílení vyšším slotem, soustředění, hod na útok nebo cílové číslo záchrany |
+| Feature | Aktivace, počet použití a obnova po odpočinku nebo ručně |
+
+Léčení a dočasné životy se aplikují na aktivní postavu. Účinky na jiné cíle, trvání, materiální složky a zvláštní vlastnosti předmětů vyhodnocuje hráč podle popisu.
+
+### Sdílení a obnova
+
+- **Export JSON** uloží vybranou verzi balíčku. Na druhém zařízení zvol **Homebrew Editor → Import JSON**, zkontroluj náhled a potvrď **Import pack**. Formát `folio.homebrew`, schéma 1, podporuje až 100 položek v balíčku. Jako vzor použij export z editoru.
+- Změny vytvářejí místní verze. K dřívější se vrátíš přes **Review version → Use version**. Při konfliktu stejného ID a verze s odlišným obsahem můžeš import uložit jako novou verzi. Před vymazáním dat prohlížeče exportuj balíčky i postavy zvlášť.
+- Vestavěné přehledy a výpočty fungují bez soukromých knih. Staré knihy se nenačítají ani nepřevádějí na Homebrew. Pokud prohlížeč umožňuje jejich zjištění, nabídne **App** samostatné odstranění starých dat bez smazání postav.
 
 ## Folio 1.7.0
+
+[Archiv verze 1.7.0 na GitHubu](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.7.0)
 
 - V nabídce **App** otevřeš **Rules** (pravidla), **Quick Help** (výpočty a nápověda) a po výběru postavy také **My class** (tabulka povolání). Klepnutím na vlastnost, záchranu nebo dovednost na archu rovnou házíš. Vysvětlení najdeš v **App → Quick Help**. U výbavy, schopností a kouzel otevři detail klepnutím na název.
 - **Rules** začíná částí **Disclaimer**. V **Sources & credits** najdeš odkaz na originál v Shardu a licence. Následují povolání, původy, druhy, featy, výbava, kouzla A–M a N–Z, dodatky A–D a samostatný Warcraft. Hledání v obsahu prochází celou knihu, hledání v kapitole jen danou kapitolu.
@@ -56,7 +81,7 @@ Používej stejnou adresu a stejný profil prohlížeče. Soukromá pravidla z v
 
 [Archiv verze 1.6.6 na GitHubu](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.6.6)
 
-- **App → Glossary** nebo **Rules → Glossary** otevře slovník se 180 hesly. Vyhledej pojem nebo vyber kategorii. U vybraných pravidel uvidíš výpočet pro svou postavu. Po importu soukromých pravidel můžeš otevřít i příslušnou stránku příručky.
+- **App → Glossary** nebo **Rules → Glossary** otevře slovník se 180 hesly. Vyhledej pojem nebo vyber kategorii. U vybraných pravidel uvidíš výpočet pro svou postavu.
 - V **Equipment** klepni na název zbraně nebo předmětu. Na kartě zbraně najdeš útok, poškození, kritický zásah a mistrovství. **Equip** zapne sledování rukou. Přepnutí úchopu platí pro všechny všestranné zbraně. Zbroj najdeš pod **Armor details**.
 - V **My characters → New character** vyber systém a povolání. **Quick build** navrhne vlastnosti, výcvik, výbavu a kouzla. Před uložením můžeš návrh upravit.
 - Přes **App → Print / PDF** vytiskni arch postavy, bojový přehled, knihu kouzel nebo osm vystřihovacích karet kouzel na stránku. Zvol A4 na výšku, měřítko 100 % a vypni záhlaví a zápatí prohlížeče.
@@ -78,11 +103,11 @@ Po potvrzení **Use Inspiration – Reroll** je nová hodnota vybrané kostky z�
 - Další udělenou inspiraci můžeš přes **I gained another** předat hráči bez inspirace. V nabídce jsou ostatní uložené postavy ve stejném systému. **Give at the table** zapíše předání pouze do deníku dárce. Příjemce si ji zapíše u sebe.
 - Champion od 10. úrovně doplní chybějící inspiraci na začátku vlastního tahu v boji, včetně prvního. Warcraft zachovává vlastní schopnosti. Amani si při použití obnoví jednu utracenou životní kostku. Bardic Inspiration má samostatné počítadlo.
 
-Před aktualizací exportuj postavy. Pro zachování dat používej stejný prohlížeč a stejnou adresu webu. Soukromá pravidla 1.6.2-WoW jsou nadále kompatibilní.
+Před aktualizací exportuj postavy. Pro zachování dat používej stejný prohlížeč a stejnou adresu webu.
 
 ## Folio 1.6.3-DMG
 
-Opravy pravidel a volitelné funkce podle DMG 2024. Před aktualizací exportuj postavy. Pro pokračování na stejném zařízení a ve stejném prohlížeči zachovej adresu webu. Nadále funguje soukromý soubor pravidel 1.6.2-WoW.
+Opravy pravidel a volitelné funkce podle DMG 2024. Před aktualizací exportuj postavy. Pro pokračování na stejném zařízení a ve stejném prohlížeči zachovej adresu webu.
 
 - **Special → Magic items** obsahuje sladění, svitky a účinky předmětů. Skutečná smrt ukončí sladění. Vyčerpání 6, smrt přebytkem zranění i třetí neúspěšný hod ukončí vazby. Samotný pokles na 0 HP je zachová.
 - **Found spell scroll** přidá nalezený svitek. U vyrobeného svitku se ukládají údaje sesilatele. Starší svitek bez uloženého autora používá do potvrzení původu tabulku DMG. V **Read scroll** lze příslušné kouzlo také opsat do knihy. Ověření čtenáře a záchrana cíle mají odlišné DC.
@@ -98,7 +123,7 @@ Opravy pravidel a volitelné funkce podle DMG 2024. Před aktualizací exportuj 
 
 Opravy Warcraftu pokrývají 12 nálezů A, 13 nálezů B a 4 nálezy C. Před aktualizací si exportuj postavy. Pro zachování místních dat používej stejnou adresu webu a stejný profil prohlížeče.
 
-- Soukromá pravidla se importují v nabídce **App**. Ponech je mimo web. U pravidel 1.6.1-ABC opraví čtečka při načtení strany 13, 18, 29, 33 a 73. Původní soubor zůstane beze změny.
+
 - **Vampiric Blood** zvýší maximum HP o 10. Aktuální HP se při seslání nezmění. Po skončení účinku se omezí běžným maximem.
 - V **Companions** vyber rodinu zvířete. Pokud si zvíře vedeš jinde, potvrď přes **Track separately**, že je v dosahu, a vyber jeho specializaci. Při vzdálení tuto volbu vypni.
 - **Charge** dovoluje zadat jména cílů, které neuspěly v záchranném hodu. Odděl je čárkami a používej v témže tahu stejné názvy. Bez jmen hlídá opakování zásahu hráč.
