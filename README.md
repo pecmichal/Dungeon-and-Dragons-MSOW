@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 1.6.6**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 1.7.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -23,7 +23,7 @@ Otevři [aplikaci](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/) přím
 
 ### Zkouška před hrou
 
-Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni režim Letadlo, vypni případnou Wi-Fi a znovu ji spusť z ikony. Zkus otevřít **Rules → Classes** a hodit kostkou. Pokud se aplikace nenačte, připoj se, znovu ji otevři, ověř stav v App a test zopakuj. Externí odkazy potřebují internet.
+Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni režim Letadlo, vypni případnou Wi-Fi a znovu ji spusť z ikony. Zkus otevřít **App → Rules → Classes** a hodit kostkou. Pokud se aplikace nenačte, připoj se, znovu ji otevři, ověř stav v App a test zopakuj. Externí odkazy potřebují internet.
 
 ## Postavy, zálohy a soukromí
 
@@ -31,7 +31,7 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 - V nainstalované aplikaci klepni na **My characters → Import JSON** a vyber zálohu. Import přidává postavu. Před opakováním zkontroluj seznam, ať nevzniknou kopie.
 - Různá zařízení, adresy a některá okna prohlížeče mají oddělené úložiště. Přenos probíhá ručně. Postavy se neposílají do repozitáře ani ostatním hráčům.
 - Pravidelně exportuj postavy. Vymazání dat webu, odinstalace, anonymní režim či uvolnění místa systémem mohou záznamy odstranit.
-- Plné stránky příruček nejsou součástí tohoto repozitáře. Pokud máš vlastní kompatibilní soubor s pravidly, v aplikaci spuštěné z ikony vyber **App → Import private rules**. Ověř v Rules, že jsou nápovědy dostupné. Importuj jen důvěryhodné soubory. Soukromé soubory s pravidly ani zálohy postav nenahrávej na GitHub.
+- Plné stránky příruček nejsou součástí tohoto repozitáře. Pokud máš vlastní kompatibilní soubor s pravidly, v aplikaci spuštěné z ikony vyber **App → Optional private references → Import private rules**. Quick Help a Rules fungují i bez importu. Importuj jen důvěryhodné soubory. Soukromé soubory s pravidly ani zálohy postav nenahrávej na GitHub.
 - **Finish later** uloží v prohlížeči jeden rozpracovaný návrh. Otevřeš ho přes **My characters → New character → Resume draft**. Export dokončené postavy tento návrh neobsahuje.
 
 ## Aktualizace
@@ -39,11 +39,22 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **1.6.6** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **1.7.0** a stav **Offline ready**.
 
 Používej stejnou adresu a stejný profil prohlížeče. Soukromá pravidla z verze 1.6.5 zůstávají kompatibilní.
 
+## Folio 1.7.0
+
+- V nabídce **App** otevřeš **Rules** (pravidla), **Quick Help** (výpočty a nápověda) a po výběru postavy také **My class** (tabulka povolání). Klepnutím na vlastnost, záchranu nebo dovednost na archu rovnou házíš. Vysvětlení najdeš v **App → Quick Help**. U výbavy, schopností a kouzel otevři detail klepnutím na název.
+- **Rules** začíná částí **Disclaimer**. V **Sources & credits** najdeš odkaz na originál v Shardu a licence. Následují povolání, původy, druhy, featy, výbava, kouzla A–M a N–Z, dodatky A–D a samostatný Warcraft. Hledání v obsahu prochází celou knihu, hledání v kapitole jen danou kapitolu.
+- **Classes** obsahuje tabulky úrovní 1–20. **Base class** zobrazí základní postup. Vyber podtřídu nebo specializaci pro její schopnosti. Na telefonu přepíná **Show full table** mezi stručným a úplným přehledem. Zvýrazněný řádek označuje úroveň této třídy na otevřeném archu.
+- **Spells** nabízí dosah, trvání, složky a u podporovaných kouzel náhled hodu pro vyšší slot. Náhled nic nespotřebuje. **Appendix C** uvádí vyvolané tvory a objekty. **Appendix D** má čtyři starší profily pro Create Undead. Jejich použití schvaluje PJ.
+- **Animate Objects** nyní určuje limit podle opravy sesílací vlastnosti. Nové animované předměty používají zranění Force. U už existujícího efektu se záloha nepřepisuje.
+- Kniha obsahuje vlastní stručné popisy, příklady a výpočty. U některých předmětů uvádí obecný postup. Označení **Manual** znamená, že daný účinek vyřeší hráč s PJ. Plné znění příruček zůstává mimo aplikaci.
+
 ## Folio 1.6.6
+
+[Archiv verze 1.6.6 na GitHubu](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.6.6)
 
 - **App → Glossary** nebo **Rules → Glossary** otevře slovník se 180 hesly. Vyhledej pojem nebo vyber kategorii. U vybraných pravidel uvidíš výpočet pro svou postavu. Po importu soukromých pravidel můžeš otevřít i příslušnou stránku příručky.
 - V **Equipment** klepni na název zbraně nebo předmětu. Na kartě zbraně najdeš útok, poškození, kritický zásah a mistrovství. **Equip** zapne sledování rukou. Přepnutí úchopu platí pro všechny všestranné zbraně. Zbroj najdeš pod **Armor details**.
@@ -101,4 +112,4 @@ GitHub Pages nasazuje obsah kořene větve `main`. Aplikace používá `index.ht
 
 ## Zdroje pravidel
 
-Pravidla vycházejí z Player’s Handbook 2024 a dodané konverze Warcraft. Přehled názvů hesel byl porovnán s dd2024.fr/en. Herní terminologie vychází také ze System Reference Document 5.2.1 od Wizards of the Coast LLC (https://www.dndbeyond.com/srd), licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Texty jsou zkrácené a doplněné o vlastní příklady a výpočty.
+Členění Rules vychází z [knihy v Shardu](https://play.shardtabletop.com/#book?id=7uiobn2myo8nmfdv). Folio je nezávislá neoficiální pomůcka. Pravidla vycházejí z Player’s Handbook 2024 a dodané konverze Warcraft. Přehled názvů hesel byl porovnán s dd2024.fr/en. Herní terminologie vychází také ze System Reference Document 5.2.1 od Wizards of the Coast LLC (https://www.dndbeyond.com/srd), licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Texty jsou zkrácené a doplněné o vlastní příklady a výpočty.
