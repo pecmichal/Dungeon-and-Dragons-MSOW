@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 1.9.1**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 1.9.2**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -39,11 +39,18 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **1.9.1** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **1.9.2** a stav **Offline ready**.
 
 Používej stejnou adresu a stejný profil prohlížeče.
 
+## Folio 1.9.2
+
+- **App** – červená značí dostupnou aktualizaci, oranžová připojení k síti, zelená připravenou offline kopii bez známé aktualizace. Šedá znamená, že offline kopie zatím není ověřená. Po obnovení připojení Folio zkontroluje aktualizace.
+- **Equipment** – poškození, cena a hmotnost jsou pod názvem. Běžný řádek má výšku tlačítek ±. Dlouhé názvy se zalomí.
+
 ## Folio 1.9.1
+
+[Archiv verze 1.9.1 na GitHubu](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.9.1)
 
 - **Actions** má v první řadě Reaction, Action a Bonus. Duplicitní lišta nad statistikami zmizela.
 - **Equipment** uvádí údaje v závorce za názvem a počet kusů před tlačítkem Edit.
