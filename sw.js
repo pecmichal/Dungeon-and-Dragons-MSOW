@@ -1,5 +1,5 @@
 
-const prefix='folio:'+self.registration.scope+':',version=prefix+'1.9.0-origins-1'
+const prefix='folio:'+self.registration.scope+':',version=prefix+'1.9.0-origins-2'
 const files=["index.html","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","maskable-512.png"]
 const absolute=file=>new URL(file,self.registration.scope).href
 const home=absolute('index.html')
