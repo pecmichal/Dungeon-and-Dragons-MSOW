@@ -421,6 +421,23 @@ main>*{min-width:0}.appInfo p{margin:10px 0}.appInfo h3{margin-top:20px}.appInfo
 .hb #hbError{white-space:pre-line}
 .hb #hbFile{display:none}
 @media(max-width:365px){.hb .hbGrid{gap:6px}.hb .hbGrid button{padding:7px;font-size:14px}.hbHero,.hbCard{padding:10px}}
+.turn13.combat19{margin:8px 0}
+.combat19 .stop19{color:#ffcfbc;border-color:#985846;background:#3a2826}
+.turn13.turn19,.turn13.strip19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.turn13.strip19{grid-template-columns:repeat(4,minmax(0,1fr))}
+.turn13.turn19 button,.turn13.strip19 button{min-width:0;padding:6px 2px;overflow-wrap:anywhere;font-size:clamp(12px,3.55vw,14px)}
+.turn13.turn19 small,.turn13.strip19 small{grid-column:1/-1}
+@media(min-width:740px){.turn13.turn19{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:359px){.turn13.strip19{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio19,.grantRow19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:center}
+.grantRow19{grid-template-columns:64px minmax(0,1fr) auto;overflow-wrap:anywhere}
+.trio19 label,.grantRow19 label{min-width:0}
+.picked19{margin:8px 0;padding:10px 12px;border-left:3px solid #dcb677;border-radius:6px;background:#10242e;overflow-wrap:anywhere;min-width:0}
+.picked19 small,.grant19 small{display:block;color:#a6d9d4}
+.picked19 p{margin:5px 0}
+.grant19{border-top:1px solid #425561;padding:7px 0;overflow-wrap:anywhere}
+.identity,.hb h3,.hb .hbCard{overflow-wrap:anywhere}
+#popup .grid>*{min-width:0}
 </style></head><body><header id="top"></header><main id="main"><div id="sheet"></div><aside id="side"></aside></main><dialog id="guide"></dialog><dialog id="popup"></dialog><div id="flash" role="status"></div><script>
 const classGifts={
 20:'Aid,Bless,Cure Wounds,Lesser Restoration|Mass Healing Word,Revivify|Aura of Life,Death Ward|Greater Restoration,Mass Cure Wounds',
@@ -550,14 +567,14 @@ function bonusTrickPanel16(){
  },['',...opts]))
 }
 function sheetStats(h){
-let H=h.history,L=H.length,first=H[0].c,levels=classes.map((_,i)=>count(h,i)),active=unique(H.map(x=>x.c)),pb=2+Math.floor((L-1)/4),sub=classes.map((_,c)=>H.find(y=>y.c===c&&y.sub!=null)?.sub),[bar,bard,cler,dr,f,m,pal,rng,rog,sor,war,wiz]=levels,back=origins[h.bg],feats=[back[2],h.race===7?h.human:null,...H.flatMap(x=>[x.feat,x.lesson])].filter(Boolean),has=x=>feats.includes(x),style=H.map(x=>x.style),numbers=h.ability.map((v,i)=>score14(h,i,v+(Number(h.abilityDelta14?.[i])||0)+[...h.boost,...H.flatMap(l=>l.bonus||[])].filter(x=>x===i).length+((bar===20&&[0,2].includes(i)||m===20&&[1,4].includes(i))?4:0))),modes=numbers.map(mod),[str,dex,con,int,wis,cha]=modes,ar=h.armor,free=!ar&&!h.shield,arts=free?m:0,dieM=m>=17?12:m>=11?10:m>=5?8:6,
+let H=h.history,L=H.length,first=H[0].c,levels=classes.map((_,i)=>count(h,i)),active=unique(H.map(x=>x.c)),pb=2+Math.floor((L-1)/4),sub=classes.map((_,c)=>H.find(y=>y.c===c&&y.sub!=null)?.sub),[bar,bard,cler,dr,f,m,pal,rng,rog,sor,war,wiz]=levels,back=backData19(h),feats=[back[2],h.race===7?h.human:null,...H.flatMap(x=>[x.feat,x.lesson])].filter(Boolean),has=x=>feats.includes(x),style=H.map(x=>x.style),numbers=h.ability.map((v,i)=>score14(h,i,v+(Number(h.abilityDelta14?.[i])||0)+[...h.boost,...H.flatMap(l=>l.bonus||[])].filter(x=>x===i).length+((bar===20&&[0,2].includes(i)||m===20&&[1,4].includes(i))?4:0))),modes=numbers.map(mod),[str,dex,con,int,wis,cha]=modes,ar=h.armor,free=!ar&&!h.shield,arts=free?m:0,dieM=m>=17?12:m>=11?10:m>=5?8:6,
 max=H.reduce((t,v)=>t+Math.max(1,v.hp+con),0)+L*((has('Tough')?2:0)+(h.race===2?1:0))+(has('Boon of Fortitude')?40:0)+(sub[9]===2?sor+3:0)+(rng>=6&&petBonus162(h)==='Tenacity'?rng:0),hp=clamp(max-h.lost,max),expert=H.flatMap(a=>[...(a.expert||[]),...(a.fExpert||[])]),pro=unique([...ids(back[3]),...h.trained,...h.racial,...h.extra,...wSkills(h),...H.flatMap(l=>[...(l.skills||[]),...(l.glamour||[]),...(l.focusSkill||[]),...(l.classSkill||[])]),...(sub[5]===0?[6,9]:[]),...(has('Boon of Skill')?allSkills:[])]),checks=sk.map((_,i)=>modes[key[i]]+(expert.includes(i)?2*pb:pro.includes(i)||has('Boon of Skill')?pb:bard>=2?Math.floor(pb/2):0)),saves=modes.map((v,i)=>v+(classes[first].save.includes(i)||m>=14||rog>=15&&i>3||H.some(x=>x.feat==='Resilient'&&x.bonus.includes(i))?pb:0)+(pal>=6&&aura123(h)&&hp>0?Math.max(1,cha):0))
 let ac=(h.outfits?.[ar]?.ac??protection[ar])+(ar>=9?0:ar>=4?Math.min(has('Medium Armor Master')?3:2,dex):dex)+(h.shield&&shieldOK({active,sub,feats})?(h.buckler?.ac??2):0)+(ar&&style.includes('Defense')?1:0)
 if(!ar)ac+=Math.max(wearing('Robe of the Archmagi',h)?5:0,arts?wis:0,bar?con:0,sub[9]===2?cha:0)
 let armorRank=Math.max(...active.map(c=>[first===0?2:0,1,2,1,2,0,2,2,1,0,1,0][c]),[4,6].includes(first)||H.some(x=>x.order==='Protector')||has('Heavily Armored')?3:0,H.some(x=>x.order==='Warden')||has('Moderately Armored')?2:0,has('Lightly Armored')?1:0)
 if(sub[1]===3)armorRank=Math.max(armorRank,2)
 let untrained=armorRank<(ar>8?3:ar>3?2:ar?1:0)
-let speed=30+(h.race===5||h.race===3&&h.line===2?5:0)+(arts?monkMove(m):0)+(bar>=5&&ar<9?10:0)+(rng>=6&&ar<9?10:0)+(has('Speedy')?10:0)-(!wearing('Boots of Striding and Springing',h)&&numbers[0]<(ar>=11?15:ar===10?13:0)?10:0)
+let speed=(choice19(h,'species')?.speed||30+(h.race===5||h.race===3&&h.line===2?5:0))+(arts?monkMove(m):0)+(bar>=5&&ar<9?10:0)+(rng>=6&&ar<9?10:0)+(has('Speedy')?10:0)-(!wearing('Boots of Striding and Springing',h)&&numbers[0]<(ar>=11?15:ar===10?13:0)?10:0)
 let attacks=f===20?4:f>=11?3:[bar,f,m,pal,rng].some(n=>n>=5)||bard>=6&&sub[1]===3?2:1,init=dex+(has('Alert')?pb:0)
 let pools=[],sources=[],auto=[],caster=0
 function pool(name,total,rest='D',level=0){if(total>0)pools.push({name,total,rest,level,left:clamp(total-(h.used[name]||0),total)})}
@@ -979,7 +996,7 @@ function openHero(i){editing14=null;shown15=null;index=i;dismiss();render();el('
 function importControl(){return '<label class=button>Import JSON<input type=file accept=".json,application/json" hidden style="display:none" onchange="upload(this)"></label>'}
 function topBar(hero){
  let rules=hero?'<span class="badge hide">'+(mixed15(hero)?'D&D + WoW':hero.wow?'D&D 2026 WoW':'D&D 2024')+'</span>':''
- let brand='<div class="logo">'+emblem()+'<span class="brandType">FOLIO <small>1.8.0</small></span>'+rules+'</div>'
+ let brand='<div class="logo">'+emblem()+'<span class="brandType">FOLIO <small>1.9.0</small></span>'+rules+'</div>'
  let actions=b('My characters ▾',archive)+b('<span id=appLamp></span>App',appPanel,'pwaBtn')
  if(hero)actions+=b('Dice',()=>el('main').classList.toggle('show'),'mobile')
  el('top').innerHTML=brand+'<div class="row">'+actions+'</div><div id="storageWarning" role="alert" hidden></div>'
@@ -1003,8 +1020,8 @@ function confirmDelete(i){
  heroes=next;stored=true;openHero(selected);if(heroes.length)archive();flash('Character deleted')
  },'danger')+'</footer>');el('popup').scrollTop=0
 }
-function archive(){dialog('My characters',()=>chip((heroes.length?b('Review & backups',review12):'')+b('＋ New character',()=>start(),'primary')+(heroes.length?b('Duplicate character',()=>{let x=structuredClone(h);x.name+=' · copy';heroes.push(x);openHero(heroes.length-1)})+b('Export JSON',download):'')+importControl())+(heroes.length?`<input type=search aria-label="Find character" placeholder="Name, class, background…" oninput="document.querySelectorAll('#party article').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><div id=party>`+html(heroes,(x,i)=>row('<b>'+safe(x.name)+'</b>',b('Open',()=>openHero(i),index===i?'on':'')+b('Delete',()=>confirmDelete(i),'danger'),safe(speciesName(x)+' · '+origins[x.bg][0]+' · '+summary(x))))+'</div>':'<p>No saved characters.</p>')+'<p>Stored in this browser. Export a backup before switching devices.</p>');el('popup').scrollTop=0}
-function summary(x){return (mixed15(x)?'D&D + WoW · ':x.wow?'WoW · ':'')+unique(x.history.map(l=>l.c)).map(c=>classTitle15(x,c)+' '+count(x,c)+(route(x,c)?' · '+az(asClass(x,c)).spec:'')).join(' / ')}
+function archive(){dialog('My characters',()=>chip((heroes.length?b('Review & backups',review12):'')+b('＋ New character',()=>start(),'primary')+(heroes.length?b('Duplicate character',()=>{let x=structuredClone(h);x.name+=' · copy';heroes.push(x);openHero(heroes.length-1)})+b('Export JSON',download):'')+importControl())+(heroes.length?`<input type=search aria-label="Find character" placeholder="Name, class, background…" oninput="document.querySelectorAll('#party article').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none')"><div id=party>`+html(heroes,(x,i)=>row('<b>'+safe(x.name)+'</b>',b('Open',()=>openHero(i),index===i?'on':'')+b('Delete',()=>confirmDelete(i),'danger'),safe(speciesName(x)+' · '+backData19(x)[0]+' · '+summary(x))))+'</div>':'<p>No saved characters.</p>')+'<p>Stored in this browser. Export a backup before switching devices.</p>');el('popup').scrollTop=0}
+function summary(x){return (mixed15(x)?'D&D + WoW · ':x.wow?'WoW · ':'')+unique(x.history.map(l=>l.c)).map(c=>classTitle15(x,c)+' '+count(x,c)+(choice19(x,'specialization',c)?' · '+choice19(x,'specialization',c).name:route(x,c)?' · '+az(asClass(x,c)).spec:'')).join(' / ')}
 function download(){downloadHero(h)}
 function downloadHero(h){let a=document.createElement('a');a.download=h.name+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(h)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function upload(e){let f=e.files[0];if(!f)return;let old,size;try{let x=JSON.parse(await f.text());if(x?.kind==='folio.homebrew')return alert('Open App → Rules → Homebrew Editor to import a pack.');if(!backup18(x))return
@@ -1070,7 +1087,7 @@ function editValue14(skill,i){
 function changes14(x,j){
  let l=x.history[j],rows=[],add=(name,a)=>{if(a?.length)rows.push(name+' · '+a.join(', '))}
  if(!j){
- add('Origin',[speciesName(x),x.size,origins[x.bg][0],origins[x.bg][2],x.race===7?x.human:''].filter(Boolean))
+ add('Origin',[speciesName(x),x.size,backData19(x)[0],backData19(x)[2],x.race===7?x.human:''].filter(Boolean))
  add('Base',x.ability.map((n,k)=>short[k]+' '+n))
  add('Background',x.boost.map(k=>short[k]+' +1'))
  add('Skills',[...x.trained,...x.racial,...x.extra].map(k=>sk[k]))
@@ -1150,12 +1167,12 @@ reset('a');if(!heroes.length){emptyParty();return}h=heroes[index];normalizeGear(
  if(activeFX('Rage')&&(h.armor>=9||h.states.includes(13)||count(h,0)<15&&[5,7,8,12].some(i=>h.states.includes(i))))clearFX('Rage')
  v=stats(h);let {L,pb,max,hp,modes,numbers,levels,active,sub,saves,checks,pro,ac,init,speed}=v,main=el('sheet'),scroll=main.scrollTop
 topBar(h)
-updateLabels();main.innerHTML=`<nav>${html(tabs,(t,i)=>b(t,()=>jump(tabIds14[i]),i?'':'current'))}</nav><div class="intro spread"><div class="row fill">${b(h.portrait?`<img alt="Portrait" src="${h.portrait}">`:emblem(49),edit,'emblem')}<div class=fill><h1>${safe(h.name)} ${b('✎',edit,'mini flat')}</h1><div class=identity><span>${info(speciesName(h))} · ${info(origins[h.bg][0])}${alignments15.includes(h.alignment)?" · "+h.alignment:""}</span> <span class=gold>${b(safe(summary(h)),()=>classIndex(),"ref")}</span></div>${b('Level '+L+' · '+h.xp+' / '+(xp[L]??'MAX')+' XP ›',timeline,'mini flat teal xp')}</div></div><div class=stack>${b('↑ Level up',()=>start(true),'primary',L>=20)}<div class=counter>${b('−',()=>roundChange(-1),'mini',h.round<=1)}<span>Round <b>${h.round}</b></span>${b('+',()=>roundChange(1),'mini')}</div></div></div>
+updateLabels();main.innerHTML=`<nav>${html(tabs,(t,i)=>b(t,()=>jump(tabIds14[i]),i?'':'current'))}</nav><div class="intro spread"><div class="row fill">${b(h.portrait?`<img alt="Portrait" src="${h.portrait}">`:emblem(49),edit,'emblem')}<div class=fill><h1>${safe(h.name)} ${b('✎',edit,'mini flat')}</h1><div class=identity><span>${originButton19(h,'species')} · ${originButton19(h,'background')}${alignments15.includes(h.alignment)?" · "+h.alignment:""}</span> <span class=gold>${b(safe(summary(h)),()=>classIndex(),"ref")}</span></div>${b('Level '+L+' · '+h.xp+' / '+(xp[L]??'MAX')+' XP ›',timeline,'mini flat teal xp')}</div></div><div class=stack>${b('↑ Level up',()=>start(true),'primary',L>=20)}<div class=counter>${b('−',()=>roundChange(-1),'mini',h.round<=1)}<span>Round <b>${h.round}</b></span>${b('+',()=>roundChange(1),'mini')}</div></div></div>
 <div class=body>${vitals()}${mindPanel16()}${quickFX()}${h.wow?wSheet():views(h).map(specButton).join(' / ')+(route(h,6)?.job===0&&v.levels[6]>0?' · Undead':'')}
 ${editing14===h?'<div class="rule">Editing · tap a score or skill. Open ✎ → End Edit to finish.</div>':''}<div class=stats>${html(short,(s,i)=>b(`${s}<b>${plus(modes[i])}</b><i>${numbers[i]}</i>`,()=>editing14===h?editValue14(false,i):roll(attrs[i],20,modes[i])))}</div>
 ${box('','Saving throws',`<div class=saves>${html(short,(s,i)=>b(s+' '+plus(saves[i]),()=>roll('Save '+s,20,saves[i]),'flat '+(saves[i]>modes[i]?'teal':'')))}</div>`+magicSaves163())}
 ${box('','Skills',`<div class=skills>${html(sk,(s,i)=>b(`<b>${plus(checks[i])}</b>${s}${v.expert.includes(i)?' ✦':pro.includes(i)?' •':''}`,()=>editing14===h?editValue14(true,i):roll(s,20,checks[i]),pro.includes(i)?'teal':''))}</div><p>Languages · ${knownLang(h).map(safe).join(', ')}<br>Tools · ${toolsOf(h).map(n=>b(safe(n),()=>toolHelp17(n),"ref")).join(", ")} ${safe(h.tools)}</p>`)}
-${combat()}${book()}${equipment()}${special()}${box('s6','Traits and backstory',(h.wow?row(wlink(speciesName(h),az(h).r[1]),safe(h.size),az(h).clan):row(info(speciesName(h))+' '+lineage[h.race][h.line],safe(h.size),heritage[h.race]))+row(info(origins[h.bg][0]),info(origins[h.bg][2]),h.boost.map(i=>short[i]+' +1').join(' · '))+pastFields15(h)+`<h3>Backstory</h3><textarea aria-label="Backstory" placeholder="Appearance, motivations, history…" oninput="h.story=this.value;save()">${safe(h.story)}</textarea>`+b('Edit profile',edit))}${abilities()}${box('s5','Log',`<textarea placeholder="Adventure, location, quests and notes…" oninput="h.notes=this.value;save()">${safe(h.notes)}</textarea>`+html(h.log.slice(0,40),([s,r])=>row(safe(s),safe(r))))}</div>`
+${combat()}${book()}${equipment()}${special()}${box('s6','Traits and backstory',(h.wow?row(choice19(h,'species')?originButton19(h,'species'):wlink(speciesName(h),az(h).r[1]),safe(h.size),az(h).clan):row(originButton19(h,'species')+' '+lineage[h.race][h.line],safe(h.size),heritage[h.race]))+row(originButton19(h,'background'),info(backData19(h)[2]),h.boost.map(i=>short[i]+' +1').join(' · '))+pastFields15(h)+`<h3>Backstory</h3><textarea aria-label="Backstory" placeholder="Appearance, motivations, history…" oninput="h.story=this.value;save()">${safe(h.story)}</textarea>`+b('Edit profile',edit))}${abilities()}${box('s5','Log',`<textarea placeholder="Adventure, location, quests and notes…" oninput="h.notes=this.value;save()">${safe(h.notes)}</textarea>`+html(h.log.slice(0,40),([s,r])=>row(safe(s),safe(r))))}</div>`
 if(main.style)main.style.setProperty('--navH',navHeight()+'px')
 main.scrollTop=scroll
 el('side').innerHTML=`<div class=spread><span class=badge>Roll history　 /　 Round ${h.round}</span>${b('Back to sheet',()=>el('main').className='','mini mobile')}</div><div style="flex:1"></div><div class=log>${html(h.log.slice(0,8),([s,r])=>`<div class="roll spread"><div class=fill><small>${safe(h.name)}</small><div>${safe(s)}</div></div><strong>${safe(r)}</strong></div>`)}</div><div class=tray><div class=spread><span class=badge>Roll dice</span>${b('History',()=>{el('main').className='';jump(5)},'mini flat')}</div>${chip(html([0,1,-1],(x,i)=>b(['Normal','Advantage','Disadvantage'][i],()=>{mode=x;render()},mode===x?'on':'')))}${chip(html([4,6,8,10,12,20,100],x=>b('d'+x,()=>roll('Roll',x),'mini')))}</div>`
@@ -1243,7 +1260,7 @@ if(route(x,c)){let a=az(asClass(x,c)),g=wTraits[a.path]?.[n];if(g)path=a.path+' 
 return [wLevel(asClass(x,c),n,progression[c][n]),path,l.style,l.order,l.feat==='ASI'?'ASI (Ability Score Improvement) · '+unique(l.bonus||[]).map(k=>attrs[k]+' +'+l.bonus.filter(i=>i===k).length).join(' · '):l.feat,l.elementType,l.lesson,l.strike,l.iron16>=0?'Iron Mind · '+short[l.iron16]:'',l.illusion16,l.arcanum,l.gift,...(l.feat==='ASI'?[]:l.bonus||[]).map(k=>short[k]+' +1'),...(l.master||[]).map(k=>weapon[k]+' · '+mastery[k]),...(l.moves||[]).map(k=>maneuvers[k]),...(l.inv||[]),...(l.meta||[]),...(l.expert||[]).map(k=>'Expertise · '+sk[k])].filter(Boolean).join(' / ')||'Class progression'}
 function historyRows(x,original=false){let y=original?{...x,history:x.history.map(l=>({...l,...l.original14}))}:x;return html(idxs(x.history).reverse(),j=>row((j+1)+'. '+(classTitle15(x,x.history[j].c)),'+'+x.history[j].hp+' HP before CON',links(learned(y,j),x.history[j].c)+changes14(x,j)))}
 function timeline(){dialog('Levels and choices',()=>field('Experience points',h.xp,t=>{h.xp=Math.max(0,t);render()},'number')+b('Campaign rules',campaign163)+historyRows(h,true)+`<footer>${b('Close',dismiss)}${b('Level up',()=>start(true),'primary',v.L>=20)}</footer>`)}
-function abilities(){return box('s3','Features and feats',row('Background and species',b('Level history',timeline,'mini'),[speciesName(h),origins[h.bg][0],...v.feats].map(t=>info(t)).join(' · '))+sheet18('feature',true)+historyRows(h))}
+function abilities(){return box('s3','Features and feats',row('Background and species',b('Level history',timeline,'mini'),[speciesName(h),backData19(h)[0],...v.feats].map(t=>info(t)).join(' · '))+onSheet19(h)+sheet18('feature',true)+historyRows(h))}
 
 
 
@@ -1270,7 +1287,7 @@ function chooseMany(label,a,values,n,display=i=>i){if(filling166)fillPicks166(la
  return name?'<span class="magic pair">'+pick+b('?',()=>explain(name,draft.history.at(-1).c,draft),'ref')+'</span>':pick
  }))}
 function one(label,x,k,opts){if(!opts.includes(x[k]))x[k]=opts[0];return select(label,opts,x[k],j=>{x[k]=j;build()},opts)+(['feat','style','lesson','human','arcanum','strike','order'].includes(k)?info(x[k],draft.history.at(-1).c):'')}
-function build(){let x=draft;if(x.wow&&!up&&step<4)x.history.length=1;let l=x.history.at(-1),c=l.c,n=count(x,c),cl=classes[c],o=origins[x.bg],race=x.race
+function build(){let x=draft;if(x.wow&&!up&&step<4)x.history.length=1;let l=x.history.at(-1),c=l.c,n=count(x,c),cl=classes[c],o=backData19(x),race=x.race
 issues=[]
 dialog((x.wow?'WoW · ':'D&D 2024 · ')+(up?'Level '+x.history.length:'New character · '+(step+1)+' / 5'),()=>{
 let t=up?'':`<div class=badge>${['Class','Species and background','Ability scores and alignment','Features','Equipment'][step]}</div>`
@@ -1278,11 +1295,11 @@ if(!step)t+=b('Change rules',chooseRules,'mini flat')
 if(!step&&x.wow)t+=wowClass(x);else if(!step)t+=field('Character name',x.name,z=>x.name=z)+`<div class=grid>${html(classes,(a,j)=>b(a.title+`<small>d${a.die} · ${[...a.save].map(i=>short[i]).join(' and ')} · ${a.need==='X'?'STR / DEX':[...a.need].map(i=>short[i]).join(' + ')}</small>`,()=>{draft=Object.assign(fresh(j),identity15(x));scheme=kit=bkit=0;build();el('popup').scrollTop=0},'choice '+(j===c?'active':'')))}</div><div class=rule>${links(progression[c][1],c)}<p>At level 3 · ${cl.sub.join(', ')}</p></div>`
 if(step===1){
 let reset=()=>{if(x.wow){delete x.wow.second;x.wow.tools=[];x.spells={};x.spellbook=[]}x.history=[{c,hp:cl.die}];x.racial=[];x.trained=[];x.extra=[];build()}
-if(x.wow)t+=wowOrigin(x,reset)+select('Background',origins.map(o=>o[0]),x.bg,i=>{x.bg=i;let [a,b]=ids(origins[i][1]);x.boost=[a,a,b];reset()});else{
-t+=`<div class=grid>${select('Species',people,race,i=>{x.race=i;x.line=0;reset()})}${select('Background',origins.map(o=>o[0]),x.bg,i=>{x.bg=i;let [a,b]=ids(origins[i][1]);x.boost=[a,a,b];reset()})}</div><p>${info(people[race])} · ${heritage[race]}</p>`
+if(x.wow)t+=wowOrigin(x,reset)+background19(x,reset);else{
+t+='<div class=grid>'+pickOption19('Species',x,'species','dnd2024',null,race,i=>{x.race=i;x.line=0;reset()})+background19(x,reset)+'</div><p>'+info(people[race])+' · '+heritage[race]+'</p>'
 if(!x.wow&&[3,4,9].includes(race))t+=one('Species spellcasting ability',x,'casting124',attrs.slice(3));if(lineage[race].length>1)t+=select('Lineage',lineage[race],x.line,i=>{x.line=i;build()})
-if([0,7,9].includes(race))t+=one('Size',x,'size',['Medium','Small']);else x.size=[4,6].includes(race)?'Small':'Medium'}
-t+=`<div class=rule>${info(o[0])} · ${info(o[2])} · ${b(safe(o[4]),()=>toolHelp17(o[4],x),"ref")}<p>${ids(o[3]).map(i=>sk[i]).join(' and ')}　 /　${ids(o[1]).map(i=>short[i]).join(', ')}</p></div>`
+if(choice19(x,'species')&&choice19(x,'species').size!=='Inherit')x.size=choice19(x,'species').size;else if([0,7,9].includes(race))t+=one('Size',x,'size',['Medium','Small']);else x.size=[4,6].includes(race)?'Small':'Medium'}
+t+=`<div class=rule>${originButton19(x,'background')} · ${info(o[2])} · ${b(safe(o[4]),()=>toolHelp17(o[4],x),"ref")}<p>${ids(o[3]).map(i=>sk[i]).join(' and ')}　 /　${ids(o[1]).map(i=>short[i]).join(', ')}</p></div>`
 if(race===7)t+=one('Human feat',x,'human',[...allOrigins,...(x.wow?humanWoW:[])].filter(s=>s!==o[2]||s==='Skilled'))
 let taken=[...ids(o[3]),...wSkills(x)];function skillsChoice(label,arr,vals,max){t+=chooseMany(label,arr,vals.filter(i=>!taken.includes(i)),max,i=>sk[i]);taken.push(...arr)}
 skillsChoice(cl.title,x.trained,ids(cl.skills),c===8?4:[1,7].includes(c)?3:2)
@@ -1326,7 +1343,7 @@ function advance(x,l,c,n,cl){
 let txt='',old=up?h.history:[],previous=k=>old.flatMap(a=>a[k]||[]),before=up?v:stats(x)
 if(route(x,c)&&n===3)l.sub=az(asClass(x,c)).sub;if(up){txt+=multiPicker(x,c)+select('HP gain before CON',range(cl.die).map(i=>String(i+1)+(i===cl.die/2?' · fixed':'')),l.hp,j=>{l.hp=j;build()},range(cl.die).map(i=>i+1))}
 txt+=`<h3>${classTitle15(x,c)} · Level ${n}</h3><div class=rule>${links(wLevel(asClass(x,c),n,progression[c][n])||'Class progression',c)} ${asi(c,n)?' · Feat':''}</div>`
-if(!route(x,c)&&n===3){l.sub??=0;txt+=select('Subclass',cl.sub,l.sub,j=>{l.sub=j;delete l.moves;delete l.skills;build()})}
+if(!route(x,c)&&n===3){l.sub??=0;txt+=pickOption19('Subclass',x,'specialization','dnd2024',c,l.sub,j=>{l.sub=j;delete l.moves;delete l.skills;build()})}
 if(c===11&&n===3){
  if(l.sub!==3)delete l.illusion16
  else if(wizardGift16(h)===undefined&&v.auto.concat(spellPicks16(h)).includes('Minor Illusion')){
@@ -1374,7 +1391,7 @@ txt+=chooseMany('Invocations',l.inv??=[],inv.filter(i=>!previous('inv').includes
 if(l.inv.includes('Lessons of the First Ones'))txt+=one('Origin feat',l,'lesson',allOrigins.filter(t=>!before.feats.includes(t)));else delete l.lesson}
 txt+=toolPicker(x,l)+extraLang(x,l,c,n)
 let more=(c===4&&spec===0&&n===3?1:0)+(c===0&&!route(x,c)&&n===3?1:0)+(up&&n===1&&[1,7,8].includes(c)?1:0)+([l.feat,l.lesson].filter(a=>a==='Skilled').length*3-l.skillTools.length)+(l.feat==='Skill Expert'?1:0)+(c===1&&spec===2&&n===3?3:0)
-let pro=unique([...(up?before.pro:[]),...ids(origins[x.bg][3]),...x.trained,...x.racial,...x.extra,...wSkills(x),...previous('skills'),...previous('focusSkill'),...previous('glamour'),...previous('classSkill')])
+let pro=unique([...(up?before.pro:[]),...ids(backData19(x)[3]),...x.trained,...x.racial,...x.extra,...wSkills(x),...previous('skills'),...previous('focusSkill'),...previous('glamour'),...previous('classSkill')])
 let restricted=up&&n===1&&[7,8].includes(c)||c===0&&n===3&&!route(x,c)
 if(restricted&&more>1){txt+=chooseMany('Class skill',l.classSkill??=[],ids(cl.skills).filter(i=>!pro.includes(i)),1,i=>sk[i]);pro.push(...l.classSkill);more--}else delete l.classSkill
 if(more)txt+=chooseMany('Additional skills',l.skills??=[],(restricted&&!l.classSkill?ids(cl.skills):allSkills).filter(i=>!pro.includes(i)),more,i=>sk[i]);else delete l.skills
@@ -2170,11 +2187,11 @@ return {j,r,k,sub,path,side,faction,clan:split(r[3])[k],spec:split(j[3])[w.spec]
 function newWow(job=0){
 let x=fresh(+jobs[job][1]);x.wow={job,spec:0,r:job===1?4:job===3?0:9,k:0,langs:[],tools:[],renown:{},resources:{}};x.race=+az(x).r[2];return x
 }
-const speciesName=x=>x.wow?az(x).r[0]:people[x.race]
+const speciesName=x=>choice19(x,'species')?.name||(x.wow?az(x).r[0]:people[x.race])
 function chooseRules(){dialog('Choose rules',()=>draftMenu166()+`<p>This choice stays with the character. You can keep heroes from both campaigns in My characters.</p><div class=grid>${b('D&D 2024<small>Player’s Handbook · 12 classes</small>',()=>beginHero(fresh()),'choice')}${b('D&D 2026 WoW<small>World of Warcraft · 13 classes</small>',()=>beginHero(newWow()),'choice active')}</div>`)}
 function beginHero(x){resumed166='';up=false;step=scheme=kit=bkit=0;draft=x;build();el('popup').scrollTop=0}
 function wowClass(x){let w=x.wow,{j,path}=az(x)
-return field('Character name',x.name,z=>x.name=z)+`<div class=grid>${html(jobs,([name,c],i)=>b(name+`<small>${classes[c].title} · d${classes[c].die}</small>`,()=>beginHero(Object.assign(newWow(i),identity15(x))),'choice '+(w.job===i?'active':'')))}</div>`+select('Specialization',split(j[3]),w.spec,i=>{w.spec=i;build()})+`<div class=rule><b>${specButton(x)}</b><p><strong>Level 3</strong> · ${safe(specPath(x))}</p><p>${safe(specRow(x)[1])}</p></div>`+([0,1,3].includes(w.job)?select('Hero class · starting level',['Level 3','Level 1 · DM approval'],+!!w.low,i=>{w.low=!!i;build()}):'')+([1,3].includes(w.job)?select('Species eligibility',[w.job===1?'Blood, Night or Void Elf':'Dracthyr','DM exception · any species'],+!!w.override,i=>{w.override=!!i;w.r=w.job===1?4:0;w.k=0;x.race=+az(x).r[2];build()}):'')}
+return field('Character name',x.name,z=>x.name=z)+`<div class=grid>${html(jobs,([name,c],i)=>b(name+`<small>${classes[c].title} · d${classes[c].die}</small>`,()=>beginHero(Object.assign(newWow(i),identity15(x))),'choice '+(w.job===i?'active':'')))}</div>`+pickOption19('Specialization',x,'specialization','warcraft',w.job,w.spec,i=>{w.spec=i;build()})+`<div class=rule><b>${specButton(x)}</b><p><strong>Level 3</strong> · ${safe(specPath(x))}</p><p>${safe(specRow(x)[1])}</p></div>`+([0,1,3].includes(w.job)?select('Hero class · starting level',['Level 3','Level 1 · DM approval'],+!!w.low,i=>{w.low=!!i;build()}):'')+([1,3].includes(w.job)?select('Species eligibility',[w.job===1?'Blood, Night or Void Elf':'Dracthyr','DM exception · any species'],+!!w.override,i=>{w.override=!!i;if(x.homebrew18)x.homebrew18=x.homebrew18.filter(p=>p.entries[0].type!=='species');w.r=w.job===1?4:0;w.k=0;x.race=+az(x).r[2];build()}):'')}
 const crafts=split('Alchemist’s Supplies|Brewer’s Supplies|Calligrapher’s Supplies|Carpenter’s Tools|Cartographer’s Tools|Cobbler’s Tools|Cook’s Utensils|Glassblower’s Tools|Jeweler’s Tools|Leatherworker’s Tools|Mason’s Tools|Painter’s Supplies|Potter’s Tools|Smith’s Tools|Tinker’s Tools|Weaver’s Tools|Woodcarver’s Tools')
 const professions=[['Archaeology',96],['Fishing',97],['Herbalism',97,17],['Mining',98,10],['Skinning',98,9],['Alchemy',99,0,17],['Blacksmithing',100,10,13],['Cooking',100,1,6],['Enchanting',100,3,12,16],['Engineering',101,14],['Inscription',101,2,4,11],['Jewelcrafting',102,7,8],['Leatherworking',102,5,9],['Tailoring',102,15]]
 
@@ -2182,8 +2199,8 @@ function profs(x){let ts=toolsOf(x);return professions.filter(([t,p,...a],i)=>!i
 function wowOrigin(x,reset){
 let w=x.wow,{r,k,team,faction,side,lang}=az(x),rs=w.override?idxs(tribes):w.job===1?[4]:w.job===3?[0]:idxs(tribes),ks=w.job===1&&!w.override?[0,1,3]:idxs(split(r[3]))
 if(w.r===0&&k!==2)ks=ks.filter(i=>i!==2)
-let t=`<div class=grid>`+select('Species',rs.map(i=>tribes[i][0]),w.r,i=>{w.r=i;w.k=0;x.race=+tribes[i][2];reset()},rs)+select('Lineage or origin',ks.map(i=>split(r[3])[i]),k,i=>{w.k=i;reset()},ks)+'</div>'+row(wlink(r[0],r[1]),team,faction?faction+' · 3 Renown':'No starting species renown')
-if([7,13].includes(x.race))t+=one('Size',x,'size',['Medium','Small']);else x.size=[4,14,19].includes(x.race)?'Small':'Medium'
+let t=`<div class=grid>`+pickOption19('Species',x,'species','warcraft',null,w.r,i=>{w.r=i;w.k=0;x.race=+tribes[i][2];reset()},rs)+select('Lineage or origin',ks.map(i=>split(r[3])[i]),k,i=>{w.k=i;reset()},ks)+'</div>'+row(wlink(r[0],r[1]),team,faction?faction+' · 3 Renown':'No starting species renown')
+if(choice19(x,'species')&&choice19(x,'species').size!=='Inherit')x.size=choice19(x,'species').size;else if([7,13].includes(x.race))t+=one('Size',x,'size',['Medium','Small']);else x.size=[4,14,19].includes(x.race)?'Small':'Medium'
 return t}
 function wowSkills(x){
 let w=x.wow,{lang,side}=az(x),neutral=side==='N',nt=(x.bg===1?4:0)+(w.r===6&&w.k===1?2:0)+(w.job===6?1:0)+(x.race===7&&x.human==='Crafter'&&x.bg!==1?3:0)
@@ -2696,15 +2713,15 @@ function multiPicker(x,c){
  text+='<p>New classes require 13+ in the primary abilities of all current classes and the new class. Each base class can have only one path.</p>'
  text+=group(!!w)+(x.cross15?group(!w):'')
  let selected=route(x,c)
- if(selected&&!v.levels[c])text+=select('Specialization',split(jobs[selected.job][3]),selected.spec,i=>{selected.spec=i;build()})
+ if(selected&&!v.levels[c])text+=pickOption19('Specialization',x,'specialization','warcraft',selected.job,selected.spec,i=>{selected.spec=i;build()})
  return text
 }
 const instruments=split('Bagpipes|Drum|Dulcimer|Flute|Horn|Lute|Lyre|Pan Flute|Shawm|Viol'),games=split('Dice Set|Dragonchess Set|Playing Card Set|Three-Dragon Ante Set'),toolList=[...crafts,...instruments,...games,...split('Disguise Kit|Forgery Kit|Herbalism Kit|Navigator’s Tools|Poisoner’s Kit|Thieves’ Tools')]
 function toolsOf(x){
-let o=origins[x.bg][4],z=x.history[0].c
+let o=backData19(x)[4],z=x.history[0].c
 return unique([...(x.picks||[]),...(!['Artisan’s Tools','Musical Instrument','Gaming Set'].includes(o)||!x.picks?[o]:[]),...(z===3?['Herbalism Kit']:[]),...(count(x,8)?['Thieves’ Tools']:[]),...(x.wow?.tools||[]),...x.history.flatMap(l=>[...(l.art||[]),...(l.craft||[]),...(l.picks||[]),...(l.skillTools||[])]),...(x.skillTools||[]),...(route(x,5)?.spec===0&&count(x,5)>=3?[crafts[1]]:[]),...(x.history.some(l=>l.c===5&&l.sub===0)?['Herbalism Kit']:[])])}
 function toolPicker(x,l=null){
-let z=l||x,c=l?l.c:x.history[0].c,chosen=z.picks||[],txt='',o=origins[x.bg],feats=l?[l.feat,l.lesson]:[o[2],x.race===7?x.human:null]
+let z=l||x,c=l?l.c:x.history[0].c,chosen=z.picks||[],txt='',o=backData19(x),feats=l?[l.feat,l.lesson]:[o[2],x.race===7?x.human:null]
 z.picks=[]
 let mapIndex=-1
 function add(title,list,n=1){for(let j=0;j<n;j++){
@@ -2844,6 +2861,7 @@ k??=w?(route(h,c)?.job===i?route(h,c).spec:0):(heroes.length&&!route(h,c)&&v.sub
 let x=w?newWow(i):fresh(c);if(w)x.wow.spec=k
 let sub=w?az(x).sub:k,branch=w?specLevels(x):k===-1?Object.fromEntries(cl.at.map(j=>[j,j===3?"Choose subclass":"Subclass feature"])):Object.fromEntries(split((c===5?monkPaths:paths[c])[k]).map((s,j)=>[cl.at[j],s]))
 let current=heroes.length&&!!route(h,c)===w&&(!w||route(h,c)?.job===i)?v.levels[c]:0
+let option=current&&choice19(h,'specialization',c),custom=option&&option.base===k?option:null
 guide('Rules & help',()=>{
 let previous={},cols=classColumns(c,sub)
 let rows=html(range(20),j=>{
@@ -2852,8 +2870,10 @@ if(n>1)x.history.push({c,hp:cl.die/2+1,...(n===3&&sub>=0?{sub}:{})})
 let z=stats(x),source=z.sources.find(a=>a.c===c)
 let core=wLevel(x,n,progression[c][n]||''),items=unique([...(core?core.split(', '):[]),...(asi(c,n)?[n===19?'Epic Boon':'Ability Score Improvement']:[])]),extras=(branch[n]||'').split(', ').filter(a=>a&&!items.includes(a))
 function entry(a){return b(safe(a),()=>{if(a==='Choose subclass'||a==='Subclass feature')return guide(title+' · Subclass',()=>list17(labels.map((label,j)=>({name:label,note:title,open:()=>classIndex(w,i,j)}))));if(!w||!wowHelp15(x,a,wPages[a]))explain(a,c,x,n)},'ref')}
-return `<tr data-lvl="${n}" ${current===n?'class=here':current&&current+1===n?'class=next17':''}><th>${n}</th><td>+${z.pb}</td><td>${items.map(entry).join(', ')}${extras.length?`<div class=branch>${extras.map(entry).join(', ')}</div>`:''}${!items.length&&!extras.length?'—':''}${change17(c,n,z,source,previous)}</td>${cols.values(n,z,source)}</tr>`})
+let learned=custom?html(custom.grants.filter(g=>g.level===n),g=>'<div class=branch>'+b('✦ '+safe(g.feature.name),()=>inspect18(copy18(h,custom.id),g.feature),'ref')+'</div>'):''
+return `<tr data-lvl="${n}" ${current===n?'class=here':current&&current+1===n?'class=next17':''}><th>${n}</th><td>+${z.pb}</td><td>${items.map(entry).join(', ')}${extras.length?`<div class=branch>${extras.map(entry).join(', ')}</div>`:''}${learned}${!learned&&!items.length&&!extras.length?'—':''}${change17(c,n,z,source,previous)}</td>${cols.values(n,z,source)}</tr>`})
 return rulesNav(1)+chip(b('D&D 2024',()=>classIndex(false),'mini '+(!w?'on':''))+b('Warcraft',()=>classIndex(true),'mini '+(w?'on':'')))+`<div class=rulegrid>`+select('Class',w?jobs.map(a=>a[0]):classes.map(a=>a.title),i,j=>classIndex(w,j))+select(w?'Specialization':'Subclass',w?labels:['Base class',...labels],k,j=>classIndex(w,i,j),w?idxs(labels):[-1,...idxs(labels)])+`</div><div class=readable><h3>${safe(title)} · ${safe(labels[k]||'Base class')}</h3><p>${safe(w?specRow(x)[1]:classShort[c])}</p><small>${w?'Base class · '+cl.title+'　':''}Hit Die · d${cl.die}　 Primary · ${cl.need==='X'?'STR or DEX':[...cl.need].map(a=>short[a]).join(' + ')}　 Saves · ${[...cl.save].map(a=>short[a]).join(' / ')}</small></div>
+${custom?'<div class="picked19"><b>✦ '+safe(custom.name)+'</b><p>'+safe(custom.summary)+'</p><small>Based on '+safe(labels[k])+'</small></div>':''}
 ${training17(c)}${w?b('Specialization guide',()=>specGuide(x),'mini'):''}<p class=legend>PB = proficiency bonus for a single-class character. ${k>=0?'<span class=branch>'+safe(labels[k])+'</span> features appear in teal.':'Select a subclass to show its features.'} Values are class totals before optional bonuses. A dash means unavailable.${cols.pact?' Pact slots return on a Short or Long Rest.':''}</p>
 ${b('Show full table',e=>{let wide=el('classTable17').classList.toggle('wide17');e.textContent=wide?'Show compact table':'Show full table'},'mini compact17')}<div id="classTable17" class="progressWrap" role="region" aria-label="${safe(title)} level progression" tabindex="0"><table class="levels progression"><thead><tr>${cols.head}</tr></thead><tbody>${rows}</tbody></table></div>`+chapterLinks17(w?12:1)})
 }
@@ -2943,7 +2963,7 @@ if(dot){dot.dataset.state=offlineOK?'ready':'pending';dot.title=appStatus}
 
 
 function appPanel(){
-dialog('Folio · App 1.8.0',()=>`<section class=appInfo>${chip(b("Rules",()=>{dismiss();audit()},"primary")+b("Quick Help",()=>{dismiss();quick17()})+(heroes.length?b("My class",()=>{dismiss();classIndex()}):"")+b("Glossary",()=>{dismiss();glossaryList166()})+(heroes.length?b("Print / PDF",()=>printMenu166()):""))}<h3>Installation & offline use</h3><div class=rule><b id=appStatus>${safe(appStatus)}</b><p>${navigator.onLine?'Online':'Offline'} · ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'Installed window':'Browser tab'}</p></div>`+
+dialog('Folio · App 1.9.0',()=>`<section class=appInfo>${chip(b("Rules",()=>{dismiss();audit()},"primary")+b("Quick Help",()=>{dismiss();quick17()})+(heroes.length?b("My class",()=>{dismiss();classIndex()}):"")+b("Glossary",()=>{dismiss();glossaryList166()})+(heroes.length?b("Print / PDF",()=>printMenu166()):""))}<h3>Installation & offline use</h3><div class=rule><b id=appStatus>${safe(appStatus)}</b><p>${navigator.onLine?'Online':'Offline'} · ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'Installed window':'Browser tab'}</p></div>`+
 chip((installEvent?b('Install Folio',async()=>{let p=installEvent;if(p){installEvent=null;await p.prompt();await p.userChoice;appPanel()}},'primary'):'')+
 (workerReg?.waiting?b('Update and reopen',()=>{if(confirm('Reopen Folio now? Close any unsaved character builder first.')){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});workerReg.waiting?.postMessage('activate')}},'primary'):b('Check for updates',async()=>{try{await workerReg.update();await checkOffline();appPanel()}catch{flash('Connect to the internet to check for updates.')}},'mini',!workerReg||!navigator.onLine)))+
 `<details><summary>How to install</summary><p><b>iPhone</b> · Open the site in Safari. Tap Share → Add to Home Screen. Enable Open as Web App if shown, then tap Add.</p><p><b>Android</b> · Open the site in Chrome. Use the menu → Add to Home screen → Install.</p><p>Launch from the new icon while connected. Wait for Offline ready before disconnecting.</p></details>`+
@@ -3513,10 +3533,27 @@ function freshTurn(){return {action:1,bonus:1,reaction:1,attacks:0,moved:0,extra
 function nextTurn(){delete h.chargeHits162;delete h.shiftReady162;delete h.test14;delete h.lastHit124;if(h.beast){delete h.beast.strikes124;delete h.beast.command}if(h.battle)h.battle=freshTurn()}
 
 function remain(){let a=h.battle;if(!v.speed||disabledNow())return 0;return Math.max(0,v.speed+a.extra-a.moved)}
+function endCombat19(){
+ if(!h.battle)return
+ delete h.shiftReady162
+ turnEnd164()
+ delete h.battle
+ delete h.prevTurn
+ delete h.rallied16
+ finishFX('Combat ended')
+}
 function turnBar(actions){
  let a=h.battle
- if(!a)return actions?`<div class=turn13>${b('Start combat',()=>{h.attuneRest=false;h.runeReady=false;h.battle=freshTurn();rally16();champion164();render()},'teal')}</div>`:''
- return `<div class=turn13>${actions?b('Tactics',tactics12):''}${html(['action','bonus','reaction'],k=>b((a[k]?'✓ ':'× ')+k[0].toUpperCase()+k.slice(1),()=>{a[k]=+!a[k];render()},a[k]?'on':'spent'))}${b(remain()+' ft · '+h.round,combatPanel)}${actions?b('Next turn →',()=>roundChange(1),'primary'):''}<small>${a.attacks?a.attacks+' attacks left · ':''}${a.surge?'Surge ready · ':''}${a.flurry?a.flurry+' Flurry · ':a.slot?'Slot spent · ':''}Tap to correct · tap feet for movement</small></div>`
+ let start=()=>{h.attuneRest=false;h.runeReady=false;h.battle=freshTurn();rally16();champion164();render()}
+ let mode=actions?'<div class="turn13 combat19">'+(a?b('End combat',endCombat19,'stop19'):b('Start combat',start,'teal'))+'</div>':''
+ if(!a)return mode
+ let keys=['action','bonus','reaction']
+ let counters=html(keys,k=>b((a[k]?'✓ ':'× ')+k[0].toUpperCase()+k.slice(1),()=>{a[k]=+!a[k];render()},a[k]?'on':'spent'))
+ let notes=[a.attacks&&a.attacks+' attacks left',a.surge&&'Surge ready',a.flurry&&a.flurry+' Flurry',a.slot&&'Slot spent'].filter(Boolean)
+ return mode+'<div class="turn13 '+(actions?'turn19':'strip19')+'">'+
+ (actions?b('Tactics',tactics12):'')+counters+b(remain()+' ft · '+h.round,combatPanel)+
+ (actions?b('Next turn →',()=>roundChange(1),'primary'):'')+
+ '<small>'+[...notes,'Tap to correct · tap feet for movement'].join(' · ')+'</small></div>'
 }
 function combatPanel(){
  let a=h.battle,again=()=>refresh(combatPanel),fast=activeFX('Haste')?.target==='Self'
@@ -3525,7 +3562,7 @@ function combatPanel(){
  deck(html(['action','bonus','reaction','slot','attacks','surge'],k=>editNum(k==='slot'?'Spell slot spent':k[0].toUpperCase()+k.slice(1),a[k],n=>{a[k]=clamp(Math.floor(n),k==='attacks'?10:1);again()})))+
  deck(b('Dash · Action',()=>{if(pay('action')){a.extra+=v.speed;again()}})+b('Dash · Bonus',()=>{if(pay('bonus')){a.extra+=v.speed;again()}},'',v.levels[8]<2&&v.levels[5]<2)+b('Stand up',()=>{a.moved+=stand124();h.states=h.states.filter(i=>i!==10);again()},'',!h.states.includes(10)||!v.speed||remain()<stand124())+
  (fast?b(a.haste?'Restore Haste':'Spend Haste',()=>{a.haste=+!a.haste;again()}):''))+
- '<small>Haste grants a limited extra action. Toggle counters for special cases such as a Reaction attack, a different creature’s turn or a free strike. Ending combat keeps effects.</small>'+deck(b('Next turn',()=>{dismiss();roundChange(1)},'primary')+b('End combat',()=>{delete h.shiftReady162;turnEnd164();delete h.battle;delete h.prevTurn;delete h.rallied16;finishFX('Combat ended')})))
+ '<small>Haste grants a limited extra action. Toggle counters for special cases such as a Reaction attack, a different creature’s turn or a free strike. End combat in Actions to keep active effects.</small>'+deck(b('Next turn',()=>{dismiss();roundChange(1)},'primary')))
 }
 function pay(k,magic=false){
  let a=h.battle;if(!canAct())return false;if(!a||!k)return true
@@ -6130,7 +6167,7 @@ function fillPicks166(label,a,values,n){
  else if(label==='Metamagic')first=['Quickened','Subtle']
  else if(label==='Expertise'||label==='Human skill'||label===classes[c].title)first=[11,16,3,6,13,2,17,0]
  if(label===classes[c].title&&draft.race===3){
- let reserve=[11,6,17].find(i=>!ids(origins[draft.bg][3]).includes(i)&&!wSkills(draft).includes(i))
+ let reserve=[11,6,17].find(i=>!ids(backData19(draft)[3]).includes(i)&&!wSkills(draft).includes(i))
  values=values.filter(i=>i!==reserve)
  }
  for(let k of unique([...first,...values]))if(a.length<n&&values.includes(k)&&!a.includes(k))a.push(k)
@@ -6168,6 +6205,7 @@ function quickBuild166(){
  let prev=draft,c=prev.history[0].c,w=prev.wow,x=w?newWow(w.job):fresh(c)
  if(w)Object.assign(x.wow,{spec:w.spec,low:w.low,override:w.override})
  Object.assign(x,identity15(prev))
+ if(w&&prev.homebrew18)x.homebrew18=structuredClone(prev.homebrew18.filter(p=>p.entries[0].type==='specialization'))
  if(!x.name.trim())x.name='New '+(w?jobs[w.job][0]:classes[c].title)
  x.alignment=x.alignment||'Neutral'
  x.bg=[14,4,0,8,14,12,10,7,3,9,9,11][c]
@@ -6199,7 +6237,7 @@ function builder166(x,c){
  if(step===4){
  let warnings=unique([...issues,...auditBuild12(x)]).map(t=>t.startsWith('Death Knight · inscribe')?'After creation · open Runeforging and confirm which melee weapon carries the rune.':t)
  let known=unique([...Object.values(x.spells).flat(),...z.auto])
- lead+=field('Character name',x.name,k=>x.name=k)+'<div class="rule"><b class="'+(warnings.length?'gold':'teal')+'">'+(warnings.length?'Review choices':'Ready to play')+'</b><p>'+safe([speciesName(x),origins[x.bg][0],x.alignment,summary(x)].join(' · '))+'</p><p>'+safe(short.map((k,i)=>k+' '+z.numbers[i]).join(' / '))+'</p><small>'+safe([...z.feats,...z.style,...x.history.flatMap(l=>(l.master||[]).map(i=>weapon[i]))].filter(Boolean).join(' · '))+'</small>'+
+ lead+=field('Character name',x.name,k=>x.name=k)+'<div class="rule"><b class="'+(warnings.length?'gold':'teal')+'">'+(warnings.length?'Review choices':'Ready to play')+'</b><p>'+safe([speciesName(x),backData19(x)[0],x.alignment,summary(x)].join(' · '))+'</p><p>'+safe(short.map((k,i)=>k+' '+z.numbers[i]).join(' / '))+'</p><small>'+safe([...z.feats,...z.style,...x.history.flatMap(l=>(l.master||[]).map(i=>weapon[i]))].filter(Boolean).join(' · '))+'</small>'+
  (known.length?'<p>'+safe(known.join(' · '))+'</p>':'')+html(warnings,k=>'<p class="warn">'+safe(k)+'</p>')+
  (z.sources.length?b('Suggest spells',()=>{suggestSpells166(x);build()},'mini'):'')+
  '<div class="jump166">'+html(['Class','Origin','Scores','Features'],(k,i)=>b(k,()=>{step=i;build();el('popup').scrollTop=0},'mini'))+'</div></div>'
@@ -6233,7 +6271,7 @@ function paper166(type,preparedOnly=false){
  let part=(name,body)=>'<section><h3>'+safe(name)+'</h3>'+body+'</section>'
  let pair=(label,value)=>'<div class="pair166"><span>'+safe(label)+'</span><b>'+safe(value)+'</b></div>'
  let para=t=>'<p>'+safe(t||'—')+'</p>'
- let title='<div class="head166"><small>FOLIO　 /　1.8.0　　 '+formats166[type].toUpperCase()+'</small><h1>'+safe(h.name)+'</h1>'+safe([summary(h),speciesName(h),origins[h.bg][0],h.alignment].filter(Boolean).join(' · '))+'</div>'
+ let title='<div class="head166"><small>FOLIO　 /　1.9.0　　 '+formats166[type].toUpperCase()+'</small><h1>'+safe(h.name)+'</h1>'+safe([summary(h),speciesName(h),backData19(h)[0],h.alignment].filter(Boolean).join(' · '))+'</div>'
  let spellText=a=>{if(a.hb18)return safe(type===3&&a.text.length>160?a.text.slice(0,157)+'…':a.text)
  let label=a.labels[0],src=label==='Book'?v.sources.find(s=>s.c===11)?.title:label==='Granted'?'Traits':label
  let caster=grant12(a.name,src),mod=caster&&v.modes[caster.spellStat]
@@ -6755,7 +6793,7 @@ function change17(c,n,z,source,previous){
 
 const index17=catalog17()
 // Stored packs and attached copies share the same strict, data-only format.
-const hbKinds18={item:'Item',weapon:'Weapon',spell:'Spell',feature:'Feature'}
+const hbKinds18={item:'Item',weapon:'Weapon',spell:'Spell',feature:'Feature',species:'Species',background:'Background',specialization:'Specialization'}
 const systems18={dnd2024:'D&D 2024',warcraft:'Warcraft',both:'Both systems'}
 const actions18={action:'Action',bonus:'Bonus Action',reaction:'Reaction',free:'No action',passive:'Passive'}
 const rests18={long:'Long Rest',short:'Short or Long Rest',manual:'Manual'}
@@ -6790,6 +6828,7 @@ function version18(v){
  return v
 }
 function entry18(a,pid){
+ if(kind19(a?.type))return option19(a,pid)
  let type=enum18(a?.type,hbKinds18),gear=type==='item'||type==='weapon',spell=type==='spell'
  fields18(a,'id type name summary '+(gear?'cost kg '+(type==='weapon'?'baseId effects':''):'activation mode formula ability addAbility damageType save '+(spell?'level components concentration range duration scaling':'uses recharge')))
  let e={id:id18(a.id,110),type,name:text18(a.name,60,'Name',true),summary:text18(a.summary,1000,'Description',true)}
@@ -6852,6 +6891,7 @@ function validate18(a){
  let seen=new Set(),names=new Set()
  for(let row of a.entries){
  let e=entry18(row,packId),key=e.name.toLowerCase()
+ if(e.game)ensure18(p.ruleset==='both'||e.game===p.ruleset,'Choose a template for this pack’s ruleset.')
  ensure18(!seen.has(e.id)&&!names.has(key),'Duplicate ID or name: '+e.name)
  seen.add(e.id);names.add(key);p.entries.push(e)
  }
@@ -6942,12 +6982,13 @@ function backup18(x){
  ensure18(p.entries.length===1&&!ids.has(e.id),'Invalid attached content.')
  ids.add(e.id);return p
  })
+ verify19(x)
  return !ids.size||confirm('Import '+x.name+' with '+ids.size+' attached Homebrew entries? The local library will stay unchanged.\n'+x.homebrew18.slice(0,12).map(p=>p.entries[0].name+' · '+p.version).join('\n'))
 }
 
 // Character snapshots are independent of the installed library.
-function rows18(x,type){return (x?.homebrew18||[]).map(p=>p.entries[0]).filter(e=>!type||e.type===type)}
-const copy18=(x,id)=>x?.homebrew18?.find(p=>p.entries[0].id===id)
+function rows18(x,type){return [...(x?.homebrew18||[]),...unlocked19(x)].map(p=>p.entries[0]).filter(e=>!type||e.type===type)}
+const copy18=(x,id)=>x?.homebrew18?.find(p=>p.entries[0].id===id)||unlocked19(x).find(p=>p.entries[0].id===id)
 const applies18=p=>heroes.length&&(p.ruleset==='both'||mixed15(h)||p.ruleset===(h.wow?'warcraft':'dnd2024'))
 const carried18=(x,id)=>[...(x.weapons||[]),...(x.items||[])].find(g=>g.hbId18===id)
 const physical18=e=>e.type==='item'||e.type==='weapon'
@@ -7026,12 +7067,15 @@ function facts18(e){
  return [['Cost',actions18[e.activation]],['Effect',modes18[e.mode]],['Roll',e.formula+(e.addAbility?' + '+e.ability:'')],['Damage type',e.damageType],['Check',heroes.length?calc18(e).test:e.save],['Uses',e.uses?e.uses+' · '+rests18[e.recharge]:null],['Range',e.range],['Duration',e.duration],['Components',e.components],['Concentration',e.concentration?'Yes':null],['Higher slot',e.scaling?'+'+e.scaling+' dice per level':null]]
 }
 function card18(p,e){
+ if(kind19(e.type))return card19(p,e)
  return '<div class="hbCard"><small>'+safe(label18(e))+' · '+safe(p.name)+' · v'+p.version+'</small><h3>'+safe(e.name)+'</h3><p>'+safe(e.summary)+'</p>'+facts166(facts18(e))+(heroes.length?'<small>Preview · '+safe(h.name)+(physical18(e)?'':' · '+safe(line18(e)))+'</small>':'')+'</div>'
 }
 function inspect18(p,e,action=''){
  guide(e.name,()=>card18(p,e)+action)
 }
 function manage18(p){
+ if(p.parent19)return inspect18(p,p.entries[0])
+ if(kind19(p.entries[0].type))return panel18('On character',()=>back18(home18)+card19(p,p.entries[0])+'<p class="hbHint">This choice belongs to the character. The original pack can be safely updated or removed.</p>'+b('Export copy',()=>export18(p),'mini'))
  let e=p.entries[0],r=record18(p.packId),now=r&&current18(r),latest=now?.entries.find(a=>a.id===e.id)
  panel18('On character',()=>back18(home18)+card18(p,e)+
  (r?.enabled&&latest&&!equal18(e,latest)&&applies18(now)?'<h3>Available version</h3>'+card18(now,latest)+b('Replace on character',()=>changeHero18(now,latest),'primary'):'')+
@@ -7087,7 +7131,7 @@ function execute18(e,a){
 
 // The editor uses a separate dialog so Preview can open the rules sheet without clearing input.
 function portal18(){
- return b('<span>Homebrew Editor<small>Items · Spells · Features · JSON</small></span><strong>›</strong>',home18,'hbPortal')
+ return b('<span>Homebrew Editor<small>Origins · Specializations · Gear · Spells · JSON</small></span><strong>›</strong>',home18,'hbPortal')
 }
 function panel18(title,body){
  if(el('guide').open){el('guide').close();trail17=[]}
@@ -7115,7 +7159,7 @@ function search18(){
 function home18(){
  let attached=heroes.length?h.homebrew18||[]:[]
  panel18('Homebrew Editor',()=>back18(()=>{el('popup').close();audit()},'Rules')+
- '<div class="hbHero"><small>LOCAL LIBRARY</small><h3>Custom packs</h3><p>Create items, spells and features. Add them to a character when ready.</p>'+
+ '<div class="hbHero"><small>LOCAL LIBRARY</small><h3>Custom packs</h3><p>Create species, backgrounds and specializations for the builder, or add equipment, spells and features to a character.</p>'+
  (ready18?'<div class="hbGrid">'+b('New pack',()=>packForm18(),'primary')+
  '<label class="button hbFile">Import JSON<input id="hbFile" type="file" accept=".json,application/json" hidden onchange="import18(this)"></label></div>':'<p id="hbWait18">'+safe(error18||'Opening library…')+'</p>')+'</div>'+errorBox18+
  (store18.packs.length?listHB18(store18.packs.map(r=>({...current18(r),enabled:r.enabled})),p=>pack18(p.packId),p=>(p.enabled?'':'Disabled · ')+systems18[p.ruleset]+' · v'+p.version+' · '+p.entries.length+' entries'):ready18?'<p class="hbHint">No packs yet. Create one or import a Folio Homebrew JSON file.</p>':'')+
@@ -7127,7 +7171,7 @@ function input18(k,title,val='',type='text',extra=''){
  return '<label>'+safe(title)+'<input id="hb_'+k+'" type="'+type+'" value="'+safe(val)+'" '+extra+'></label>'
 }
 function pick18(k,title,val,choices){
- return '<label>'+safe(title)+'<select id="hb_'+k+'">'+html(Object.entries(choices),([id,label])=>'<option value="'+safe(id)+'" '+(val===id?'selected':'')+'>'+safe(label)+'</option>')+'</select></label>'
+ return '<label>'+safe(title)+'<select id="hb_'+k+'">'+html(Object.entries(choices),([id,label])=>'<option value="'+safe(id)+'" '+(String(val)===id?'selected':'')+'>'+safe(label)+'</option>')+'</select></label>'
 }
 const grid18=s=>'<div class="hbGrid">'+s+'</div>'
 const numField18=(k,title,val,min,max,step=1)=>input18(k,title,val,'number','min="'+min+'" max="'+max+'" step="'+step+'"')
@@ -7164,9 +7208,10 @@ function pack18(id){
  },'warn mini')+'</details>')
 }
 function type18(p){
- panel18('New entry',()=>back18(()=>pack18(p.packId),p.name)+listHB18(Object.entries(hbKinds18).map(([type,name])=>({name,type})),x=>edit18(p,{type:x.type}),x=>({item:'Backpack · value & mass',weapon:'Base weapon · attack & damage',spell:'Level · slots · concentration',feature:'Action · uses · recovery'})[x.type]))
+ panel18('New entry',()=>back18(()=>pack18(p.packId),p.name)+listHB18(Object.entries(hbKinds18).map(([type,name])=>({name,type})),x=>edit18(p,{type:x.type}),x=>({species:'Traits · size · speed',background:'Abilities · skills · origin feat',specialization:'Class · template · features by level',item:'Backpack · value & mass',weapon:'Base weapon · attack & damage',spell:'Level · slots · concentration',feature:'Action · uses · recovery'})[x.type]))
 }
 function edit18(p,initial,duplicate=false){
+ if(kind19(initial.type))return form19(p,initial,duplicate)
  let t=initial.type,spell=t==='spell',gear=physical18(initial),existing=initial.id&&!duplicate
  let id=existing?initial.id:p.packId+'.'+uid18(),base=weaponIDs18.indexOf(initial.baseId),names=Object.fromEntries(abilityNames18.map(k=>[k,k]))
  function collect(){
@@ -7233,7 +7278,7 @@ function view18(p,e){
  let old=heroes.length&&copy18(h,e.id),same=old&&equal18(old.entries[0],e)&&(!physical18(e)||carried18(h,e.id))
  panel18(e.name,()=>back18(()=>pack18(p.packId),p.name)+card18(p,e)+
  (old&&!same?'<details><summary>Compare attached version · '+old.version+'</summary>'+card18(old,old.entries[0])+'</details>':'')+
- (same?b('Manage on character',()=>manage18(old),'hbWide'):r.enabled&&applies18(p)?b((old?'Update on ':'Add to ')+safe(h.name),()=>changeHero18(p,e),'primary hbWide'):'<p class="hbHint">'+(!r.enabled?'Enable this pack first.':heroes.length?'Different ruleset. Select a matching character.':'Select a character to use this entry.')+'</p>')+
+ (kind19(e.type)?hint19(e):same?b('Manage on character',()=>manage18(old),'hbWide'):r.enabled&&applies18(p)?b((old?'Update on ':'Add to ')+safe(h.name),()=>changeHero18(p,e),'primary hbWide'):'<p class="hbHint">'+(!r.enabled?'Enable this pack first.':heroes.length?'Different ruleset. Select a matching character.':'Select a character to use this entry.')+'</p>')+
  chip(b('Edit',()=>edit18(p,e),'mini')+b('Duplicate',()=>edit18(p,e,true),'mini')+b('Delete entry',()=>{
  if(confirm('Remove '+e.name+' from the next version of this pack?'))savePack18({...p,version:next18(r),entries:p.entries.filter(a=>a.id!==e.id)})
  },'mini warn')))
@@ -7261,6 +7306,224 @@ async function import18(field){
  }catch(err){errorHB18(err instanceof SyntaxError?Error('Invalid JSON. No changes were made.'):err)}finally{field.value=''}
 }
 
+document.title='Folio 1.9.0 · D&D & Warcraft'
+// Homebrew character options are portable snapshots, never indices into the installed packs.
+function kind19(type){return ['species','background','specialization'].includes(type)}
+function names19(type,game,cls){
+ if(type==='background')return origins.map(o=>o[0])
+ if(type==='species')return game==='warcraft'?tribes.map(t=>t[0]):people
+ return game==='warcraft'?split(jobs[cls][3]):classes[cls].sub
+}
+function toolList19(){return unique([...origins.map(o=>o[4]),...crafts])}
+function option19(a,pid){
+ let type=a.type,species=type==='species',bg=type==='background'
+ fields18(a,'id type name summary base grants '+(bg?'abilities skills feat tool':species?'game speed size':'game cls'))
+ let e={id:id18(a.id,90),type,name:text18(a.name,60,'Name',true),summary:text18(a.summary,1000,'Description',true)}
+ ensure18(e.id.startsWith(pid+'.'),'Use a pack-scoped ID.')
+ if(!bg){
+ ensure18(['dnd2024','warcraft'].includes(a.game),'Choose D&D or Warcraft.')
+ e.game=a.game
+ if(!species)e.cls=num18(a.cls,0,(e.game==='warcraft'?jobs:classes).length-1,'Class')
+ }
+ let names=names19(type,e.game,e.cls)
+ e.base=num18(a.base,0,names.length-1,'Base template')
+ ensure18(!names.some(n=>n.toLowerCase()===e.name.toLowerCase()),'Choose a name distinct from the original options.')
+ if(species){
+ ensure18(['Small','Medium','Inherit'].includes(a.size),'Choose a valid size.')
+ e.size=a.size
+ e.speed=num18(a.speed,0,120,'Base speed')
+ }else if(bg){
+ for(let [k,n,list] of [['abilities',3,short],['skills',2,sk]]){
+ ensure18(Array.isArray(a[k])&&a[k].length===n&&unique(a[k]).length===n&&a[k].every(t=>list.includes(t)),'Choose '+n+' different '+k+'.')
+ e[k]=a[k].slice()
+ }
+ ensure18(allOrigins.includes(a.feat)&&toolList19().includes(a.tool),'Check the feat and tool.')
+ e.feat=a.feat;e.tool=a.tool
+ }
+ let grants=a.grants??[]
+ ensure18(Array.isArray(grants)&&grants.length<=20,'Up to 20 feature grants per option.')
+ let seen=new Set()
+ e.grants=grants.map(g=>{
+ fields18(g,'level feature')
+ ensure18(g.feature?.type==='feature','Choose a Homebrew feature.')
+ let level=num18(g.level,type==='specialization'&&e.game==='dnd2024'?3:1,20,'Unlock level')
+ let feature=entry18(g.feature,pid)
+ ensure18(!seen.has(feature.id)&&feature.id!==e.id,'Use each feature once.')
+ seen.add(feature.id)
+ return {level,feature}
+ }).sort((a,b)=>a.level-b.level)
+ return e
+}
+function options19(x){return (x?.homebrew18||[]).filter(p=>kind19(p.entries[0].type))}
+function choice19(x,type,c){
+ return x?.homebrew18?.find(p=>{
+ let e=p.entries[0]
+ return e.type===type&&(c==null||type!=='specialization'||(e.game==='warcraft'?+jobs[e.cls][1]:e.cls)===c)
+ })?.entries[0]
+}
+function backData19(x){
+ let e=choice19(x,'background'),base=origins[x.bg]
+ return e?[e.name,e.abilities.map(t=>short.indexOf(t)).join(''),e.feat,e.skills.map(t=>abc[sk.indexOf(t)]).join(''),e.tool,...base.slice(5)]:base
+}
+function unlock19(x,e){
+ if(e.type!=='specialization')return x.history.length
+ let c=e.game==='warcraft'?+jobs[e.cls][1]:e.cls
+ let path=route(x,c)
+ if(e.game==='warcraft'?path?.job!==e.cls||path.spec!==e.base:path||!x.history.some(l=>l.c===c&&l.sub===e.base))return 0
+ return count(x,c)
+}
+function verify19(x){
+ let used=new Set()
+ for(let p of options19(x)){
+ let e=p.entries[0],spec=e.type==='specialization',key=e.type+(spec?':'+(e.game==='warcraft'?jobs[e.cls][1]:e.cls):'')
+ ensure18(!used.has(key),'Duplicate character option.')
+ used.add(key)
+ if(spec)ensure18(unlock19(x,e)>=(e.game==='warcraft'?1:3),'Specialization does not match the character.')
+ else if(e.type==='background')ensure18(e.base===x.bg,'Invalid background.')
+ else ensure18(e.game===(x.wow?'warcraft':'dnd2024')&&e.base===(x.wow?x.wow.r:x.race),'Invalid species.')
+ }
+}
+const grantsCache19=new WeakMap()
+function unlocked19(x){
+ let result=[]
+ for(let p of options19(x)){
+ let e=p.entries[0],n=unlock19(x,e)
+ for(let g of e.grants)if(g.level<=n){
+ let feature=grantsCache19.get(g)
+ if(!feature){
+ feature={...g.feature,id:e.id+'#'+g.feature.id}
+ grantsCache19.set(g,feature)
+ }
+ result.push({...p,entries:[feature],parent19:p})
+ }
+ }
+ return result
+}
+function pool19(x,type,game,cls,allowed){
+ let result=[]
+ for(let r of store18.packs)if(r.enabled){
+ let p=current18(r)
+ if(p.ruleset!=='both'&&p.ruleset!==game)continue
+ for(let e of p.entries)if(e.type===type&&(!e.game||e.game===game)&&(cls==null||e.cls===cls)&&(!allowed||allowed.includes(e.base)))result.push({...p,entries:[e]})
+ }
+ return result
+}
+function pickOption19(label,x,type,game,cls,base,apply,allowed){
+ let c=cls==null?null:game==='warcraft'?+jobs[cls][1]:cls
+ let old=choice19(x,type,c),names=names19(type,game,cls),indices=allowed||idxs(names)
+ let custom=pool19(x,type,game,cls,allowed)
+ if(old&&(old.game&&old.game!==game||old.cls!=null&&old.cls!==cls||!indices.includes(old.base))){
+ x.homebrew18=x.homebrew18.filter(p=>p.entries[0]!==old);old=null
+ }
+ if(old){
+ custom=custom.filter(p=>p.entries[0].id!==old.id)
+ custom.unshift(x.homebrew18.find(p=>p.entries[0]===old))
+ }
+ let labels=[...indices.map(i=>names[i]),...custom.map(p=>'✦ '+p.entries[0].name+' · '+p.name)]
+ return select(label,labels,old?indices.length:indices.indexOf(base),i=>{
+ let p=custom[i-indices.length],e=p?.entries[0]
+ if(old)x.homebrew18=x.homebrew18.filter(a=>a.entries[0]!==old)
+ if(p)(x.homebrew18??=[]).push(structuredClone(p))
+ apply(p?e.base:indices[i])
+ })+(old?'<div class="picked19"><strong>'+safe(old.name)+'</strong><small>Based on '+safe(names[old.base])+'</small><p>'+safe(old.summary)+'</p>'+grantList19(old,x)+'</div>':'')
+}
+function background19(x,reset){
+ return pickOption19('Background',x,'background',x.wow?'warcraft':'dnd2024',null,x.bg,i=>{
+ x.bg=i;let [a,b]=ids(backData19(x)[1]);x.boost=[a,a,b];reset()
+ })
+}
+function originButton19(x,type){
+ let e=choice19(x,type)
+ if(!e)return info(type==='species'?speciesName(x):origins[x.bg][0])
+ let p=copy18(x,e.id)
+ return b(safe(e.name),()=>inspect18(p,e),'ref')
+}
+function grantList19(e,x){
+ let n=x?unlock19(x,e):0
+ return html(e.grants,g=>'<div class="grant19"><b>Lv '+g.level+' · '+safe(g.feature.name)+'</b>'+(x&&g.level<=n?' ✓':'')+'<small>'+safe(g.feature.summary)+'</small></div>')
+}
+function card19(p,e){
+ let bg=e.type==='background',spec=e.type==='specialization',game=e.game==='warcraft',base=names19(e.type,e.game,e.cls)[e.base]
+ let details=bg?[['Starting kit',base],['Abilities',e.abilities.join(' · ')],['Skills',e.skills.join(' · ')],['Feat',e.feat],['Tool',e.tool]]:
+ spec?[['Class',game?jobs[e.cls][0]:classes[e.cls].title],['Inherits',base]]:[['Inherits',base],['Size',e.size],['Base speed',e.speed?e.speed+' ft':'Inherited']]
+ return '<div class="hbCard"><small>'+safe(label18(e))+' · '+safe(systems18[e.game||p.ruleset])+'</small><h3>'+safe(e.name)+'</h3><p>'+safe(e.summary)+'</p>'+facts166(details)+grantList19(e)+'</div>'
+}
+function hint19(e){
+ let step=e.type!=='specialization'?'New character → Origin':e.game==='warcraft'?'New character → Class → Specialization':'Level up → class level 3 → Subclass'
+ return '<p class="hbHint">Choose in '+step+'. Enabled packs appear with ✦. Existing characters keep their choices.</p>'
+}
+function onSheet19(x){
+ let picks=options19(x)
+ return picks.length?'<h3>Homebrew choices</h3>'+html(picks,p=>{
+ let e=p.entries[0]
+ return '<details class="picked19"><summary>'+safe(label18(e)+' · '+e.name)+'</summary><p>'+safe(e.summary)+'</p><small>Template · '+safe(names19(e.type,e.game,e.cls)[e.base])+'</small>'+grantList19(e,x)+'</details>'
+ }):''
+}
+function form19(p,initial,duplicate){
+ let t=initial.type,bg=t==='background',spec=t==='specialization'
+ let existing=initial.id&&!duplicate,id=existing?initial.id:p.packId+'.'+uid18()
+ let grants=structuredClone(initial.grants||[])
+ let available=p.entries.filter(e=>e.type==='feature')
+ let min=()=>spec&&read18('game')==='dnd2024'?3:1
+ let choices=list=>Object.fromEntries(list.map((s,i)=>[i,s]))
+ let named=list=>Object.fromEntries(list.map(s=>[s,s]))
+ let game=initial.game||(p.ruleset==='warcraft'?'warcraft':'dnd2024'),cls=initial.cls??0
+ let systems=Object.fromEntries(Object.entries(systems18).filter(([k])=>k!=='both'&&(p.ruleset==='both'||k===p.ruleset)))
+ let titles=system=>system==='warcraft'?jobs.map(j=>j[0]):classes.map(c=>c.title)
+ let baseLabel=bg?'Starting equipment':spec?'Inherit specialization':'Inherit traits from'
+ function pickBase(game,cls,index=0){return pick18('base',baseLabel,index,choices(names19(t,game,cls)))}
+ function fields(){
+ if(bg){
+ let o=origins[initial.base??0],abilities=initial.abilities||ids(o[1]).map(i=>short[i]),skills=initial.skills||ids(o[3]).map(i=>sk[i])
+ return pickBase(game,0,initial.base??0)+'<h3>Ability increases</h3><div class="trio19">'+html(abilities,(s,i)=>pick18('ability'+i,'Ability '+(i+1),s,named(short)))+'</div>'+
+ grid18(html(skills,(s,i)=>pick18('skill'+i,'Skill '+(i+1),s,named(sk))))+pick18('feat','Origin feat',initial.feat||o[2],named(allOrigins))+pick18('tool','Tool proficiency',initial.tool||o[4],named(toolList19()))
+ }
+ return pick18('game','Ruleset',game,systems)+(spec?'<div id="hbClass19">'+pick18('cls','Class',cls,choices(titles(game)))+'</div>':'')+
+ '<div id="hbBase19">'+pickBase(game,cls,initial.base??0)+'</div>'+
+ (spec?'':grid18(pick18('size','Size',initial.size||'Inherit',named(['Inherit','Medium','Small']))+numField18('speed','Base speed · ft',initial.speed??0,0,120)))+
+ '<p class="hbHint">The base template keeps its rules and features.'+(spec?' Unlocks use the class level.':' Use 0 for inherited speed. Unlocks use total level.')+'</p>'
+ }
+ function redraw(){
+ let unused=available.filter(f=>!grants.some(g=>g.feature.id===f.id))
+ el('hbGrants19').innerHTML=html(grants,(g,i)=>'<div class="grantRow19">'+numField18('at'+i,'Level',g.level,min(),20)+'<span>'+safe(g.feature.name)+'</span>'+b('Remove',()=>{grants.splice(i,1);redraw()},'mini')+'</div>')+
+ (unused.length?pick18('grant','Feature from this pack',0,choices(unused.map(f=>f.name)))+b('Add feature',()=>{let f=unused[+read18('grant')];grants.push({feature:structuredClone(f),level:min()});redraw()},'teal hbWide',grants.length>=20):
+ '<p class="hbHint">To add more, create a Feature in this pack first.</p>')
+ grants.forEach((g,i)=>el('hb_at'+i).oninput=()=>{g.level=number18('at'+i)})
+ }
+ function refreshBase(){
+ let g=read18('game')
+ el('hbBase19').innerHTML=pickBase(g,spec?+read18('cls'):0)
+ if(spec)el('hb_cls').onchange=refreshBase
+ redraw()
+ }
+ function submit(preview){
+ try{
+ let e={type:t,id,name:read18('name'),summary:read18('summary'),base:+read18('base'),grants}
+ if(bg)Object.assign(e,{abilities:range(3).map(i=>read18('ability'+i)),skills:range(2).map(i=>read18('skill'+i)),tool:read18('tool'),feat:read18('feat')})
+ else{
+ e.game=read18('game')
+ if(spec)e.cls=+read18('cls')
+ else{e.size=read18('size');e.speed=number18('speed')}
+ }
+ let next=validate18({...p,version:next18(record18(p.packId)),entries:existing?p.entries.map(a=>a.id===id?e:a):[...p.entries,e]})
+ if(preview)return inspect18(next,next.entries.find(a=>a.id===id))
+ savePack18(next)
+ }catch(err){errorHB18(err)}
+ }
+ panel18((duplicate?'Duplicate ':existing?'Edit ':'New ')+hbKinds18[t].toLowerCase(),()=>back18(()=>existing?view18(p,initial):type18(p),p.name)+
+ input18('name','Name',duplicate?('Copy of '+initial.name).slice(0,60):initial.name||'','text','maxlength="60"')+
+ '<label>Description<textarea id="hb_summary" maxlength="1000" rows="3" placeholder="Describe the new traits or rules.">'+safe(initial.summary||'')+'</textarea></label>'+
+ fields()+'<h3>Features by level</h3><p class="hbHint">Each grant saves a copy. Remove and add it again to refresh it.</p><div id="hbGrants19"></div>'+
+ errorBox18+grid18(b('Preview',()=>submit(true))+b('Save entry',()=>submit(false),'primary')))
+ if(!bg){
+ el('hb_game').onchange=()=>{
+ if(spec)el('hbClass19').innerHTML=pick18('cls','Class',0,choices(titles(read18('game'))))
+ refreshBase()
+ }
+ if(spec)el('hb_cls').onchange=refreshBase
+ }
+ redraw()
+}
 init18()
 render()
 </script></body></html>

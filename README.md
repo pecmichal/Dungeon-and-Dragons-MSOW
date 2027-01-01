@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 1.8.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 1.9.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -39,11 +39,34 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **1.8.0** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **1.9.0** a stav **Offline ready**.
 
 Používej stejnou adresu a stejný profil prohlížeče.
 
+## Folio 1.9.0
+
+### Vlastní druhy, původy a specializace
+
+1. V **App → Rules → Homebrew Editor** otevři balíček nebo založ nový. Pro obě hry vyber **Both systems**. U konkrétního druhu a specializace vždy urči i herní systém.
+2. Pokud chceš přidat schopnost, nejdřív ji ve stejném balíčku vytvoř přes **New entry → Feature**.
+3. Přes **New entry** přidej jednu z voleb v tabulce. Pod **Features by level** můžeš přes **Add feature** přiřadit schopnosti a nastavit úroveň odemčení. Každé přiřazení ukládá kopii. Po změně zdrojové schopnosti ji pro aktualizaci odeber a přidej znovu.
+4. Výsledek zkontroluj přes **Preview** a ulož přes **Save entry**. V průvodci poznáš vlastní volby podle ✦. Po **Quick build** lze otevřít krok **Origin** a změnit druh či původ.
+
+| Volba | Parametry | Kde ji vybereš |
+| --- | --- | --- |
+| Species | Zděděné vlastnosti zvoleného druhu, velikost, základní rychlost a schopnosti podle úrovně postavy | Origin → Species |
+| Background | Výchozí sada výbavy, tři vlastnosti, dvě dovednosti, nástroj, origin feat a schopnosti | Origin → Background |
+| Specialization | Zděděné mechaniky podtřídy a další schopnosti podle úrovně povolání | D&D při postupu na 3. úroveň daného povolání, Warcraft při výběru povolání |
+
+**My class** ukazuje schopnosti vlastní specializace v tabulce. Přehled najdeš také ve **Features**. Aktivní schopnosti se objeví v **Actions** po dosažení potřebné úrovně. Pasivní účinky podle popisu vyhodnocuje hráč s PJ. Při změně balíčku si již vytvořená postava ponechá svou původní volbu včetně schopností. Pro přenos použij export postavy nebo export balíčku v editoru. Nové typy vyžadují Folio 1.9.0 nebo novější.
+
+### Souboj
+
+V **Actions** se tlačítko **Start combat** po zahájení boje změní na **End combat**. Pod ním následují **Tactics → Action → Bonus → Reaction → pohyb → Next turn**. Na telefonu jsou v užším prostoru dva řádky. Klepnutím na zbývající vzdálenost upravíš pohyb. Ukončení boje zachová aktivní efekty.
+
 ## Folio 1.8.0
+
+[Archiv verze 1.8.0 na GitHubu](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.8.0)
 
 ### Homebrew Editor
 
