@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 2.0.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 2.1.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -39,9 +39,20 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **2.0.0** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **2.1.0** a stav **Offline ready**.
 
 Používej stejnou adresu a stejný profil prohlížeče.
+
+## Folio 2.1.0 – Survival & Supplies
+
+- **Rest → Long Rest → Finish** zobrazí chybějící denní dávky, dostupné zásoby, zůstatek po spotřebě a následky. Jídlo a vodu vyber zvlášť. **Backpack** odečte zásoby, **External** pokryje potřebu mimo batoh, **Skip** ji ponechá nepokrytou. Volbu potvrď. Zavření okna nic neodečte a odpočinek zůstane rozpracovaný. Pokračuj přes **Rest**.
+- **Equipment → Backpack** umožňuje vybalit zásoby ze sady, jíst, pít a doplnit měchy. Starší měchy se při prvním použití považují za plné. Denní dávku pro Small a Medium představuje jedna položka Rations (1 day) a dva plné měchy. Částečně spotřebované zásoby mění nesenou hmotnost.
+- **Special → Travel & environment → Survival** zobrazí aktuální den, příjem, hladovění a vyčerpání. **End day** vyhodnotí zásoby bez odpočinku. Následující Long Rest stejný den přeskočí, pokud už postava nezačala další den cestovat nebo čerpat zásoby.
+- **Special → Campaign → Survival settings** řídí sledování, připomínku, postihy a volitelné společníky. Při vypnuté připomínce používej **End day** ručně. Pokud jsou denní potřeby splněné nebo má mnich Self-Restoration, dialog se přeskočí. U společníků ověř velikost a účast v sekci Survival.
+- Čerstvé zásoby vytvořené kouzly jsou k dispozici do ukončení sledovaného dne. **Goodberry** použij v batohu. Zdroje vyčerpání z hladu a žízně vyžadují plnou denní dávku před zotavením.
+- Podrobnosti najdeš v **App → Quick Help → Food & water**. Před aktualizací doporučujeme zálohu postavy.
+
+[Archiv 2.0.0](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v2.0.0)
 
 ## Folio 2.0.0
 
