@@ -1,6 +1,6 @@
 # Folio · správa postav
 
-[**Spustit Folio 1.9.2**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
+[**Spustit Folio 2.0.0**](https://pecmichal.github.io/Dungeon-and-Dragons-MSOW/)
 
 Folio slouží hráčům MSOW ke správě postav pro D&D 2024 a Warcraft. V aplikaci můžeš vytvářet a rozvíjet postavy, sledovat životy, používat kouzla, vybavení a kostky a procházet tabulky úrovní. Rozhraní je v angličtině. Postavy se ukládají do zařízení.
 
@@ -39,9 +39,19 @@ Otevři **App**. Počkej, až uvidíš **Offline ready**. Zavři aplikaci, zapni
 1. Dokonči úpravy a zazálohuj postavy přes **My characters → Export JSON**.
 2. Připoj se k internetu a ve Foliu otevři **App → Check for updates**.
 3. Jakmile se objeví **Update and reopen**, klepni na něj a potvrď nové spuštění. Pokud se nabídka nezobrazí, zavři všechna okna Folia a aplikaci znovu spusť.
-4. V nabídce **App** ověř verzi **1.9.2** a stav **Offline ready**.
+4. V nabídce **App** ověř verzi **2.0.0** a stav **Offline ready**.
 
 Používej stejnou adresu a stejný profil prohlížeče.
+
+## Folio 2.0.0
+
+- **Dice → Roll dice** – nastav počet 1 až 100 a vyber d4 až d100. Při více kostkách se výsledky sčítají. Výhoda a nevýhoda se v tomto panelu uplatní pouze na 1d20.
+- **App → Rules → Filters** – vyber PHB 2024, Warcraft nebo aktivní Homebrew. V kapitolách najdeš filtry povolání, featů, výbavy a kouzel. Při hledání kouzel se procházejí obě části abecedy.
+- **Roll damage / Roll healing** na kartě kouzla slouží ke zkušebnímu hodu bez spotřeby zdrojů. **Cast** otevře běžný postup seslání u dostupných kouzel. Účinky na ostatní postavy řeší jejich hráči.
+- **Equipment → Backpack** – otevři Acid, Alchemist’s Fire, Holy Water nebo Antitoxin a zvol **Use**. Po potvrzení se odečte kus a v boji i odpovídající útok nebo bonusová akce.
+- Přepracované nápovědy pro Rage, Monk’s Focus, Indomitable, Dwarf, featy a vybraná kouzla. Dostupnost featů vychází z předpokladů postavy. Samotný výběr probíhá při tvorbě nebo zvýšení úrovně.
+
+[Archiv 1.9.2](https://github.com/pecmichal/Dungeon-and-Dragons-MSOW/releases/tag/v1.9.2)
 
 ## Folio 1.9.2
 
